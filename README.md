@@ -3,7 +3,7 @@
 **Live application: https://forge-fitness-omega-one.vercel.app**
 
 A public website and internal management system for **FORGE FITNESS, DHA Phase 3, Lahore, Pakistan**,
-built as Hamza's semester project: an AI-powered full-stack Node.js web application
+built as Hamza Khurram's (70177844, BS-RAI (A)) semester project: an AI-powered full-stack Node.js web application
 (Next.js + Supabase + Vercel) with AI Coach, AI Form Check and AI Retention features.
 
 - Phone / WhatsApp: **+92 309 9486187**
@@ -15,7 +15,10 @@ Semester-project documentation: [Proposal](docs/PROPOSAL.md) ·
 [Design](docs/DESIGN.md) · [Problem diary](docs/PROBLEM_DIARY.md) ·
 [Interviews](docs/INTERVIEWS.md) ·
 [Test cases & AI evaluation](docs/TEST_CASES.md) ·
-[Viva prep](docs/VIVA_PREP.md)
+[Viva prep](docs/VIVA_PREP.md) ·
+[Final report (PDF, 18 figures)](docs/FINAL_REPORT_from_docx.pdf) ·
+[Final report (DOCX)](docs/FINAL_REPORT.docx) ·
+[Presentation (PPTX)](docs/PRESENTATION.pptx) · [Presentation (PDF)](docs/PRESENTATION.pdf)
 
 ## Evaluator test account
 
@@ -44,9 +47,11 @@ quotes and test results in the documentation are genuine and marked
 - **One login only: Hamza, the admin.** No reception/staff logins for now. The role architecture
   and Row Level Security stay in the code so staff logins can be added later without a rebuild.
 - **Email from Hamza's Gmail.** With no domain, domain email is impossible, so the implemented
-  primary path is **Gmail SMTP with a Google App Password** (`smtp.gmail.com`, port 465,
+  primary path is **Gmail SMTP with a Google App Password** (`smtp.gmail.com`, port 587,
   `SMTP_USER=forgefitness1226@gmail.com`). Reminders and reports therefore come *from* the gym Gmail
-  address. Resend is optional later only — it cannot send to members without a bought and
+  address. Email verified working 13 Dec 2026 after regenerating the Gmail app
+  password (welcome/portal-login emails, expiry reminders and daily reports send
+  automatically). Resend is optional later only — it cannot send to members without a bought and
   verified domain (its shared sender only delivers to the account owner).
 - **Free tiers.** Vercel + Supabase free plans and no domain, so the current setup should cost
   nothing to run — with the honest free-tier caveats in DEPLOYMENT.md (Vercel Hobby terms are
