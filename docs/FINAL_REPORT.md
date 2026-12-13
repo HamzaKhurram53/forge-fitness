@@ -8,7 +8,7 @@
 > Evidence note: this report describes a system built and running for a real
 > gym in DHA Phase 3, Lahore. Only results actually observed are reported as
 > results. Items marked **[TO COMPLETE]** or **[TO RUN]** are genuine work
-> still to be done by Hamza (interviews, user testing, AI evaluation,
+> still to be done by Hamza (interviews, user testing, after-tuning AI retest,
 > screenshots, instructor test account); nothing in those sections has been
 > invented.
 
@@ -413,9 +413,40 @@ exclusions, and recovery spacing between heavy squat/deadlift days.
 **The after-tuning retest of the same 20 profiles is still pending; no
 improvement is claimed until it is run and rescored.**
 
-[TO COMPLETE: AI Form Check 10-photo evaluation and AI Retention
-10-scenario evaluation, designed in docs/TEST_CASES.md Sections 3.2–3.3;
-after-tuning Coach retest.]
+**AI Form Check evaluation (5 inputs, evening of 13 December 2026).**
+The same clear barbell back-squat photo was submitted five times through a
+throwaway member (deleted afterwards) with different selected exercises.
+Detection was **5/5** — the squat was correctly identified every time,
+including when "Other: barbell back squat" was entered as free text
+(8/10, high confidence, heels-lifting correction). Mismatch handling was
+**1/2**: a bench-press selection was correctly rejected on retry
+(0/10, low confidence, "Photo shows a squat, not a bench press"), but a
+deadlift selection was only partially handled — the model detected the
+squat at medium confidence yet did not explicitly reject the mismatch and
+still awarded 8/10. Consistency was good: repeating the identical squat
+submission scored 7/10 then 8/10 with the same detection and high
+confidence, although the headline correction differed (heels lifting vs
+bar position). One provider rate-limit error was encountered and surfaced
+honestly as an error; the retry succeeded. Other planned photo types
+(blurry, dark, no person, other exercises) were not run.
+
+**AI Retention evaluation (two live runs, 13 December 2026).** The
+earlier run flagged 8 of 8 active/pending members (3 high, 5 low). An
+evening run over 9 members flagged only 2, both high risk and both
+genuinely pending members who had never checked in (the instructor demo
+account and a throwaway), with a summary noting 8 active members, none
+expired and good retention. This variance between runs on the same day —
+the member set had changed slightly, but borderline low-risk members were
+treated differently — is recorded as a limitation reflecting model
+non-determinism; no explanation beyond the observed data is claimed. The
+owner-decides design (suggestions and WhatsApp drafts only, never
+auto-sent) is the safeguard.
+
+**Evaluation total:** 20 Coach profiles + 5 Form Check inputs + 2
+Retention live runs = **27 inputs**, within the guide's 20–50 requirement.
+[TO COMPLETE: after-tuning Coach retest of the same 20 profiles;
+additional Form Check photo types and Retention scenario fixtures if time
+allows.]
 
 ### 6.5 User testing and device testing
 
@@ -510,9 +541,8 @@ interviews, quotes and test results in this report are genuine and marked
 - Repository: https://github.com/HamzaKhurram53/forge-fitness
 - Documentation in repo: `docs/PROPOSAL.md`, `docs/DESIGN.md`,
   `docs/TEST_CASES.md`, `docs/VIVA_PREP.md`, this report.
-- [TO COMPLETE: instructor test account — create a dedicated test member
-  (and, if required, a test admin/reception login) with sample data, and
-  put the roll number/email + password here only in the submitted copy.
-  Do not publish real member or admin credentials.]
+- Instructor test account: dedicated demo member created (roll FF0025,
+  pending, no payment recorded); credentials are given to the instructor
+  in the submitted copy only, not published in this repository.
 - [TO COMPLETE: demo video link (3–5 minutes, recorded by Hamza on the
   live URL) and presentation slides.]

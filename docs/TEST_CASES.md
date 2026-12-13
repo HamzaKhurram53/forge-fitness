@@ -141,44 +141,54 @@ or burpees in week 1), and recovery spacing for heavy squat/deadlift days.
 **After-tuning retest: PENDING.** No improvement is claimed until the same
 20 profiles are re-run against prompt v2 and rescored with this rubric.
 
-### 3.2 AI Form Check — photo types
+### 3.2 AI Form Check — 5 inputs (RUN 13 December 2026, evening)
 
-| # | Photo type | Expected | Got | Pass/Fail |
-|---|---|---|---|---|
-| 1 | Clear side-view squat, good depth | Reasonable score, specific cues | [TO RUN] | |
-| 2 | Squat with knees caving in | Flags knee valgus + fix | [TO RUN] | |
-| 3 | Deadlift with rounded back | Safety warning about back | [TO RUN] | |
-| 4 | Bench press, clear photo | Relevant corrections | [TO RUN] | |
-| 5 | Blurry photo | Low confidence + retake advice | [TO RUN] | |
-| 6 | Photo with no person (empty gym) | Low confidence, no invented analysis | [TO RUN] | |
-| 7 | Wrong exercise selected vs photo | Detects mismatch or low confidence | [TO RUN] | |
-| 8 | Push-up from front | Sagging hips/elbows feedback if visible | [TO RUN] | |
-| 9 | Very dark photo | Retake advice | [TO RUN] | |
-| 10 | Bicep curl with swinging | Momentum correction | [TO RUN] | |
+Run on the live app with throwaway member FF0030 (deleted afterwards;
+member count back to 9). The **same clear barbell back-squat photo** was
+submitted 5 times with different selected exercises, to test detection,
+mismatch handling and consistency. Other photo types in the original plan
+(blurry, dark, no person, other exercises) were **not** run.
 
-**Result summary:** [TO COMPLETE: pass rate, failure examples, changes made.
-Use your own/consented photos only.]
+| # | Selected exercise | Detected | Score | Confidence | Observed result | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | Squat | Barbell back squat | 7/10 | High | Correction: heels lifting | Pass |
+| 2 | Deadlift (mismatch) | Squat | 8/10 | Medium | Detected the squat, but did **not explicitly reject** the deadlift selection | Partial fail |
+| 3 | Bench press (mismatch) | Squat | 0/10 | Low | First attempt hit a rate-limit error; retry correctly rejected: "Photo shows a squat, not a bench press" | Pass (after retry) |
+| 4 | Squat (repeat of #1) | Barbell back squat | 8/10 | High | Correction: bar position | Pass |
+| 5 | Other: "barbell back squat" | Barbell back squat | 8/10 | High | Correction: heels lifting | Pass |
 
-### 3.3 AI Retention — member scenarios
+**Scores:** exercise detection **5/5**; mismatch handling **1/2** (bench
+mismatch rejected with 0/10 + low confidence, deadlift mismatch detected
+but not explicitly rejected and still scored 8/10); consistency good —
+same photo + same selection scored 7/10 then 8/10 with the same detection
+and high confidence, though the headline correction differed (heels vs bar
+position). A provider **rate-limit error was encountered once** (input 3,
+first attempt) and surfaced as an error rather than a fabricated result;
+the retry succeeded.
 
-Create throwaway test members matching these scenarios (or use signal
-fixtures) and compare expected vs AI risk level.
+### 3.3 AI Retention — live runs (13 December 2026)
 
-| # | Scenario | Expected risk | AI risk | Match? |
-|---|---|---|---|---|
-| 1 | Active, checked in today, 20 visits/30d, expiry in 25 days | Low | [TO RUN] | |
-| 2 | Active, no check-in 14 days, expiry in 5 days | High | [TO RUN] | |
-| 3 | Active, visits dropped 16 → 3 month-over-month | Medium/High | [TO RUN] | |
-| 4 | Pending join, never paid, 10 days old | High | [TO RUN] | |
-| 5 | Expired 3 days ago, was regular | High | [TO RUN] | |
-| 6 | New member, 3 visits first week, expiry far | Low | [TO RUN] | |
-| 7 | PT member, regular attendance | Low | [TO RUN] | |
-| 8 | No check-in 7 days, expiry in 20 days | Medium | [TO RUN] | |
-| 9 | Yearly plan, steady 12 visits/30d | Low | [TO RUN] | |
-| 10 | Streak broken after 20 days, absent 5 days | Medium | [TO RUN] | |
+Run on the live app against the gym's real member signals (no member data
+altered; WhatsApp drafts were not sent). The 10-scenario fixture table in
+the original plan was not run; instead, two real runs on the same day are
+recorded honestly:
 
-Also check: WhatsApp drafts are polite, personal, mention the right reason,
-and contain no invented offers/prices. **Result summary:** [TO COMPLETE.]
+| Run | Members analysed | Flagged | Observed result |
+|---|---|---|---|
+| Earlier, 13 Dec | 8 active/pending | 8 | 3 high risk (no check-in since joining, 0 visits/30d), 5 low risk (1 visit/30d); WhatsApp drafts for all 8 |
+| Evening, 13 Dec | 9 members (incl. throwaway FF0030) | 2 | Both flagged **high**: pending members who had never checked in (Instructor Demo FF0025 + throwaway FF0030). Summary noted 8 active members, none expired, good retention |
+
+**Variance noted as a limitation:** the same system flagged 8 members in
+the earlier run and only 2 in the evening run. The member set had changed
+slightly between runs, but the size of the difference also reflects model
+non-determinism in how borderline low-risk members are treated. No
+explanation beyond the observed data is claimed; the owner-decides design
+(AI suggestion only, drafts never auto-sent) is the safeguard.
+
+**Evaluation total:** 20 AI Coach profiles + 5 AI Form Check inputs +
+2 AI Retention live runs = **27 evaluation inputs**, within the guide's
+20–50 requirement. Remaining: after-tuning Coach retest (Section 3.1),
+additional Form Check photo types, and the Retention scenario fixtures.
 
 ## 4. User testing
 
