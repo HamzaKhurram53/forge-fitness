@@ -20,7 +20,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <p className="eyebrow">{prettyDate(today)} · Asia/Karachi</p>
+      <p className="eyebrow">{prettyDate(today)} · Asia/Lahore</p>
       <h1 style={{ fontSize: 34 }}>Assalamualaikum{profile.full_name ? `, ${profile.full_name.split(" ")[0]}` : ""}</h1>
       {denied && <p className="error">That section is admin-only. Reception logins cannot view expenses or profit/loss.</p>}
       <section className="grid g3" style={{ marginTop: 18 }}>
