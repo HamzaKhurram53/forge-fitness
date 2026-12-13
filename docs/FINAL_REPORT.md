@@ -64,6 +64,7 @@ Date: 13 December 2026
 •	Exercise form: "Some people ask, some do wrong and some do with right form without asking." Incorrect form often goes uncorrected because members don't ask and staff can't watch everyone.
 •	Why members quit: "Because of their tiring routine, cold weather, lack of facilities and more." Motivation drops and nobody notices early enough to bring them back.
 •	Design implications: Automatic expiry reminders + daily report (register replacement), QR attendance (no forgotten marking), AI Coach (personal plan instead of influencer content), AI Form Check (form feedback without needing to ask), AI Retention (spot members drifting away and message them).
+
 Interview 2 — Ali, 24 — University Student & Beginner (Joining for 2 months)
 Interviewer: Mind if I ask you a few quick questions for a project and quote your answers?
 Ali: Yeah, sure, go ahead.
@@ -77,6 +78,7 @@ All the time, especially with deadlifts and squats. Usually, I look around to se
 People expect results in three weeks, don’t see abs, and lose motivation. Also, feeling lost when you walk in makes you not want to come back. Having a clear, simple plan where you actually see small progress every week would keep people coming.
 5.	If an app gave personal workout + diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
 Definitely, especially if it’s affordable or free for basics. Having a form check without paying for a personal trainer would save me a lot of anxiety, and the renewal reminder would save me from getting stopped at the door.
+
 Interview 3 — Ayeza, 31 — Corporate Marketing Manager (Regular for 1.5 years)
 Interviewer: Do I have your permission to record and quote your responses for some user research?
 Ayeza: Of course, happy to help.
@@ -90,6 +92,7 @@ Yes, whenever I try a new cable machine or isolation movement. I usually prop my
 Time and burnout. Work gets busy, you miss one week, feel guilty, and suddenly two months have passed. Flexible, shorter 30-minute express workouts for busy days and gentle check-ins—rather than feeling like you failed—would help people restart.
 5.	If an app gave personal workout + diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
 I’d use it if the workout and diet plans actually adapted to my schedule and local food options. Right now, I’m juggling three different apps for workouts, calories, and reminders, so having it all in one clean interface would be great.
+
 Interview 4 — Fahad, 42 — Business Owner (Consistent lifter for 8+ years)
 Interviewer: Can I ask you five quick questions about your gym routine and quote you?
 Fahad: Sure, just make it quick—I’m between sets.
@@ -103,6 +106,7 @@ Not anymore, though I’m careful with heavy shoulder presses because of an old 
 No discipline. Everyone joins in January or right before a wedding, goes too hard in week one, gets sore, and quits. Honestly, nothing brings them back until the next big event unless they build a real habit.
 5.	If an app gave personal workout + diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
 Probably not, to be honest. I like keeping my phone in my locker while I train, and I already know what works for my body. An app like that sounds great for beginners, though.
+
 Interview 5 — Hania, 27 — Freelance Designer (On-and-off gym goer for 3 years)
 Interviewer: Hi! Mind if I ask you a few questions about your gym experience and quote your answers?
 Hania: Not at all, go right ahead!
@@ -116,6 +120,7 @@ Yes, especially with hip thrusts and Romanian deadlifts—I often feel it in my 
 Intimidation and boredom. Walking into the free-weights section when it’s crowded feels intimidating, and doing the same treadmill routine gets boring fast. A welcoming community or having a clear plan so you walk in knowing exactly what to do would bring me back faster.
 5.	If an app gave personal workout + diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
 Yes, I’d definitely download it! The form check feature alone would give me so much more confidence to use the free weights without feeling like people are watching me mess up.
+
 Themes Across Interviews
 1.	Membership Tracking & Missed Renewals
 o	Common Problem: Gyms rely on manual registers or paper receipts, leaving members to track expiry dates themselves. Missing a renewal creates awkwardness at reception, causes members to lose early-bird discounts, or triggers accidental multi-week breaks ("I'll renew next Monday").
