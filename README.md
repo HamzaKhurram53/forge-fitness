@@ -12,7 +12,9 @@ built as Hamza's semester project: an AI-powered full-stack Node.js web applicat
 - Timings: **10 AM – 11 PM**
 
 Semester-project documentation: [Proposal](docs/PROPOSAL.md) ·
-[Design](docs/DESIGN.md) · [Test cases & AI evaluation](docs/TEST_CASES.md) ·
+[Design](docs/DESIGN.md) · [Problem diary](docs/PROBLEM_DIARY.md) ·
+[Interviews](docs/INTERVIEWS.md) ·
+[Test cases & AI evaluation](docs/TEST_CASES.md) ·
 [Viva prep](docs/VIVA_PREP.md)
 
 ## Evaluator test account

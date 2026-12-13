@@ -179,6 +179,7 @@ server-side (`requireMember()` / `requireStaff(role)` / cron secret).
 | GET | `/admin/retention` + `runRetentionAnalysis` | AI churn analysis | Admin |
 | GET | `/portal/login` + `signInPortal` | Roll-number sign-in | Public page, member credentials |
 | GET | `/portal` | Member dashboard | Member |
+| GET | `/portal/profile` + `updateProfile` | Profile/settings: edit own name/phone (zod); email/plan read-only | Member (own row only) |
 | GET | `/portal/change-password` + `changeMemberPassword` | Forced/voluntary password change | Member |
 | GET | `/portal/coach` + `generateCoachPlan`, `coachPlanFeedback` | AI Coach | Member |
 | GET | `/portal/form-check` + `analyseForm`, `formCheckFeedback` | AI Form Check | Member |
@@ -208,6 +209,123 @@ form-check photo discarded after analysis.
 
 ## 6. Wireframes / screens
 
-[TO COMPLETE: add screenshots of the live screens — homepage, join form,
-portal dashboard, AI Coach, AI Form Check, admin dashboard, AI Retention —
-for the report/slides. The live app itself is the wireframe evidence.]
+Text wireframes of the key screens (mobile-first, ~360px; desktop widens
+the same cards into 2-column grids). [TO COMPLETE: add screenshots of the
+live screens for the report/slides — the live app is the evidence.]
+
+### Public homepage `/`
+```
+┌──────────────────────────────┐
+│ FORGE FITNESS   [Portal][Join]│  fixed header (always visible)
+├──────────────────────────────┤
+│  FORGED, NOT BORN.           │  cinematic 3D scroll journey
+│  (scroll: Performance Zone,  │  (poster fallback / reduced
+│   membership cards, finale)  │   motion skips the journey)
+├──────────────────────────────┤
+│ Plans: Monthly 7,000 · 3mo   │
+│ 20,000 · 6mo 40,000 · Yearly │
+│ 84,000 · Admission 3,000     │
+├──────────────────────────────┤
+│ Exercises & nutrition        │  muscle tabs, animations,
+│ [calculator: protein/carbs]  │  macro calculator
+├──────────────────────────────┤
+│ Leaderboard + badges         │  first name + last initial only
+├──────────────────────────────┤
+│ Join form: name, phone,      │  PT add-on checkbox (+15,000),
+│ email, plan, start date      │  live total due
+├──────────────────────────────┤
+│ Visit: DHA Phase 3, Lahore · │
+│ 10 AM–11 PM · WhatsApp       │
+└──────────────────────────────┘
+```
+
+### Member portal `/portal`
+```
+┌──────────────────────────────┐
+│ Assalamualaikum, <name> [pill]│  status pill; NO roll number shown
+│ Plan · price · expires <date>│
+│ [My profile] [Change password]│
+│ [Sign out]                   │
+├──────────────────────────────┤
+│ Membership countdown (ring)  │  days left, start → expiry bar
+│ Attendance: streak, visits,  │  month calendar, checked-in-today
+│ calendar                     │
+├──────────────────────────────┤
+│ My badges: X of 13 earned    │  earned + locked with progress
+│ [AI Coach]  [AI Form Check]  │  feature cards
+│ [Exercises & nutrition]      │
+├──────────────────────────────┤
+│ Renewal: amount due          │  [Request renewal on WhatsApp]
+│ Gym timings / announcements  │
+│ Payment history table        │
+└──────────────────────────────┘
+```
+
+### Profile/settings `/portal/profile`
+```
+┌──────────────────────────────┐
+│ My profile                   │
+│ Full name   [____________]   │  editable (zod-validated)
+│ Mobile      [____________]   │  editable
+│ [Save profile]               │
+├──────────────────────────────┤
+│ Membership [status pill]     │  plan/expiry/admission read-only
+│ Email on file: … (read-only; │  change via reception — email is
+│  ask reception to change)    │  tied to login + reminders)
+│ [Change password] [Sign out] │
+└──────────────────────────────┘
+```
+
+### AI Coach `/portal/coach` · AI Form Check `/portal/form-check`
+```
+┌──────────────────────────────┐
+│ AI Coach / AI Form Check     │
+│ [input form: goal, days, …]  │  Coach: goal/experience/stats
+│ [photo upload]               │  Form Check: exercise + photo
+│ [Generate / Analyse]         │  loading + error states
+├──────────────────────────────┤
+│ Latest saved result          │  structured plan / score +
+│ [feedback: fits / not quite] │  corrections; feedback buttons
+├──────────────────────────────┤
+│ History                      │
+│ Search [____] Feedback [▾]   │  server-side search/filter
+│ [Filter] [Clear]             │  pagination: 5 per page
+│ Date | Goal/Exercise | …     │  [← Previous] [Next →]
+└──────────────────────────────┘
+```
+
+### Admin `/admin` (+ `/admin/retention`)
+```
+┌──────────────────────────────┐
+│ Dashboard: today collection, │  active/pending/expiring/expired,
+│ month profit/loss            │  6-month chart
+│ Members | Attendance |       │  CRUD, record fee, QR poster,
+│ Expenses | Reports |         │  manual mark-present
+│ Announcements | Settings     │
+├──────────────────────────────┤
+│ AI Retention: [Run analysis] │  at-risk list, risk level,
+│ summary + flagged members    │  reasons, WhatsApp draft links
+└──────────────────────────────┘
+```
+
+## 7. File uploads & cloud-storage rationale
+
+The only upload in the system is the AI Form Check photo. By design it is
+**never stored anywhere** — not on local disk, not in cloud storage:
+
+- The browser compresses it (≤1280px JPEG) and posts it to a server
+  action; the server validates mime type (jpeg/png/webp) and size
+  (~4MB cap), sends it to the vision model, zod-verifies the result,
+  and stores **only the structured result** in `ai_form_checks`.
+- Rationale: a member's body/lift photo is sensitive personal data.
+  Persisting it would create privacy, consent, retention and breach
+  obligations for zero product benefit — history needs the score and
+  corrections, not the image. "Analysed and discarded" is stated in the
+  UI before upload.
+- This satisfies the spirit of the "cloud file storage, never local
+  disk" rule more strongly: no upload ever touches server disk or a
+  storage bucket, so there is nothing to leak, back up or delete.
+- If a future feature genuinely needs persisted uploads (e.g. progress
+  photos), it will use Supabase Storage (cloud, RLS-protected buckets)
+  with explicit member consent — never the Vercel filesystem, which is
+  ephemeral.

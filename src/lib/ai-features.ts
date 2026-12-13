@@ -142,6 +142,84 @@ export async function getCoachPlans(memberId: string, limit = 10): Promise<AiPla
   } catch { return []; }
 }
 
+// ------------------------------------------- searchable/paginated history
+
+export interface HistoryPage<T> { rows: T[]; total: number; page: number; pageCount: number }
+export const HISTORY_PAGE_SIZE = 5;
+
+const clampPage = (page: number, total: number) => {
+  const pageCount = Math.max(1, Math.ceil(total / HISTORY_PAGE_SIZE));
+  return { page: Math.min(Math.max(1, Math.floor(page) || 1), pageCount), pageCount };
+};
+
+/**
+ * Coach history with search (goal text), feedback filter and pagination.
+ * All filtering happens in the database query, always scoped to the
+ * member. Goal is an enum, so the search text is matched against the
+ * known goal values (e.g. "muscle" → build_muscle) and applied as an
+ * inputs->>goal filter; unmatched text simply returns no rows.
+ */
+export async function getCoachPlansPage(
+  memberId: string, opts: { q?: string; feedback?: string; page?: number } = {},
+): Promise<HistoryPage<AiPlanRow>> {
+  const empty = { rows: [], total: 0, page: 1, pageCount: 1 };
+  const db = supabaseService();
+  if (!db) return empty;
+  try {
+    let query = db.from("ai_plans").select("*", { count: "exact" }).eq("member_id", memberId);
+    const q = (opts.q || "").trim().toLowerCase().replace(/\s+/g, "_");
+    if (q) {
+      const goals = ["lose_fat", "build_muscle", "strength", "general_fitness"]
+        .filter((g) => g.includes(q));
+      if (goals.length === 0) return empty;
+      query = query.in("inputs->>goal", goals);
+    }
+    if (opts.feedback === "fits" || opts.feedback === "not_quite") {
+      query = query.eq("feedback", opts.feedback);
+    } else if (opts.feedback === "none") {
+      query = query.is("feedback", null);
+    }
+    const { data, error } = await query
+      .order("created_at", { ascending: false })
+      .range(0, 499);
+    if (error || !data) return empty;
+    const valid = data.filter((r) => CoachPlan.safeParse(r.plan).success) as AiPlanRow[];
+    const { page, pageCount } = clampPage(opts.page || 1, valid.length);
+    const start = (page - 1) * HISTORY_PAGE_SIZE;
+    return { rows: valid.slice(start, start + HISTORY_PAGE_SIZE), total: valid.length, page, pageCount };
+  } catch { return empty; }
+}
+
+/**
+ * Form-check history with search (exercise text), feedback filter and
+ * pagination, database-filtered and member-scoped like the coach history.
+ */
+export async function getFormChecksPage(
+  memberId: string, opts: { q?: string; feedback?: string; page?: number } = {},
+): Promise<HistoryPage<AiFormCheckRow>> {
+  const empty = { rows: [], total: 0, page: 1, pageCount: 1 };
+  const db = supabaseService();
+  if (!db) return empty;
+  try {
+    let query = db.from("ai_form_checks").select("*", { count: "exact" }).eq("member_id", memberId);
+    const q = (opts.q || "").trim().replace(/[%_\\]/g, "");
+    if (q) query = query.ilike("exercise", `%${q}%`);
+    if (opts.feedback === "accurate" || opts.feedback === "not_accurate") {
+      query = query.eq("feedback", opts.feedback);
+    } else if (opts.feedback === "none") {
+      query = query.is("feedback", null);
+    }
+    const { data, error } = await query
+      .order("created_at", { ascending: false })
+      .range(0, 499);
+    if (error || !data) return empty;
+    const valid = data.filter((r) => FormCheckResult.safeParse(r.result).success) as AiFormCheckRow[];
+    const { page, pageCount } = clampPage(opts.page || 1, valid.length);
+    const start = (page - 1) * HISTORY_PAGE_SIZE;
+    return { rows: valid.slice(start, start + HISTORY_PAGE_SIZE), total: valid.length, page, pageCount };
+  } catch { return empty; }
+}
+
 export async function saveCoachPlan(
   memberId: string, inputs: CoachInputT, plan: CoachPlanT, model: string,
 ): Promise<string | null> {

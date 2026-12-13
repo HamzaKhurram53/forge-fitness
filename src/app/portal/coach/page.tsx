@@ -1,7 +1,8 @@
 import Link from "next/link";
 import CoachForm from "@/components/CoachForm";
 import CoachPlanView from "@/components/CoachPlanView";
-import { getCoachPlans } from "@/lib/ai-features";
+import { getCoachPlans, getCoachPlansPage } from "@/lib/ai-features";
+import HistoryControls from "@/components/HistoryControls";
 import { prettyDate } from "@/lib/dates";
 import { requireMember } from "@/lib/portal";
 import { aiConfigured } from "@/lib/supabase";
@@ -12,10 +13,20 @@ export const dynamic = "force-dynamic";
 const goalLabel = (g: string) => g.replace(/_/g, " ");
 
 /** AI Coach: personalised workout + nutrition plans, saved to history. */
-export default async function CoachPage() {
+export default async function CoachPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string; feedback?: string; page?: string }>;
+}) {
   const { member } = await requireMember();
-  const history = await getCoachPlans(member.id);
-  const latest = history[0];
+  const sp = await searchParams;
+  const q = (sp.q || "").slice(0, 60);
+  const feedback = ["fits", "not_quite", "none"].includes(sp.feedback || "") ? sp.feedback! : "";
+  const [latestList, history] = await Promise.all([
+    getCoachPlans(member.id, 1),
+    getCoachPlansPage(member.id, { q, feedback, page: Number(sp.page) || 1 }),
+  ]);
+  const latest = latestList[0];
 
   return (
     <main className="wrap" style={{ paddingTop: 24, paddingBottom: 48 }}>
@@ -62,14 +73,20 @@ export default async function CoachPage() {
 
       <section style={{ marginTop: 28 }} aria-label="Plan history">
         <h2>Plan history</h2>
-        {history.length === 0 ? (
-          <p className="muted">No plans yet — generate your first plan above.</p>
+        <HistoryControls basePath="/portal/coach" q={q} feedback={feedback}
+          page={history.page} pageCount={history.pageCount} total={history.total}
+          searchLabel="Search by goal"
+          feedbackOptions={[{ value: "fits", label: "Fits me" }, { value: "not_quite", label: "Not quite" }]} />
+        {history.rows.length === 0 ? (
+          <p className="muted">{q || feedback
+            ? "No plans match your search/filter. Clear the filter to see all plans."
+            : "No plans yet — generate your first plan above."}</p>
         ) : (
           <div className="card ai-tablewrap">
             <table>
               <thead><tr><th>Date</th><th>Goal</th><th>Days/week</th><th>Calories</th><th>Feedback</th></tr></thead>
               <tbody>
-                {history.map((p) => (
+                {history.rows.map((p) => (
                   <tr key={p.id}>
                     <td>{prettyDate(p.created_at.slice(0, 10))}</td>
                     <td style={{ textTransform: "capitalize" }}>{goalLabel(p.inputs.goal)}</td>

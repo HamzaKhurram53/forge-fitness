@@ -65,6 +65,7 @@ export default async function PortalDashboard() {
         </p>
       )}
       <div className="row">
+        <Link className="btn ghost" href="/portal/profile">My profile</Link>
         <Link className="btn ghost" href="/portal/change-password">Change password</Link>
         <form action={signOutPortal}><button className="btn ghost">Sign out</button></form>
       </div>
