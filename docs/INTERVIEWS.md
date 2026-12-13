@@ -45,9 +45,63 @@ People expect results in three weeks, don’t see abs, and lose motivation. Also
 
 5. If an app gave personal workout+diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
 Definitely, especially if it’s affordable or free for basics. Having a form check without paying for a personal trainer would save me a lot of anxiety, and the renewal reminder would save me from getting stopped at the door.
-## Interview 3 — [TO COMPLETE: name/role, date, answers]
-## Interview 4 — [TO COMPLETE: name/role, date, answers]
-## Interview 5 — [TO COMPLETE: name/role, date, answers]
+
+## Interview 3: Ayesha, 31 — Corporate Marketing Manager (Regular for 1.5 years)
+Interviewer: Do I have your permission to record and quote your responses for some user research?
+Ayesha: Of course, happy to help.
+
+1. How do you track your membership and expiry date? Ever missed a renewal?
+I put a reminder on my Google Calendar because my gym’s system is pretty old-school—they just write it in a register. I missed a renewal once when I was traveling for work, and by the time I got back, I had missed the early-bird renewal discount.
+
+2. How do you decide your workout and diet — trainer, Instagram/YouTube, or guessing?
+I hired a trainer for my first three months to learn the basics, and now I follow a structured program I found on YouTube. For diet, I track my calories on an app and meal-prep on Sundays, though adjusting it when my work schedule gets crazy is tough.
+
+3. Ever unsure if your exercise form is correct? What did you do?
+Yes, whenever I try a new cable machine or isolation movement. I usually prop my phone up against my water bottle, record a quick video of my set, and compare it to a tutorial video right there on the gym floor.
+
+4. Why do people quit the gym? What would bring them back?
+Time and burnout. Work gets busy, you miss one week, feel guilty, and suddenly two months have passed. Flexible, shorter 30-minute express workouts for busy days and gentle check-ins—rather than feeling like you failed—would help people restart.
+
+5. If an app gave personal workout+diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
+I’d use it if the workout and diet plans actually adapted to my schedule and local food options. Right now, I’m juggling three different apps for workouts, calories, and reminders, so having it all in one clean interface would be great.
+
+## Interview 4: Kamran, 42 — Business Owner (Consistent lifter for 8+ years)
+Interviewer: Can I ask you five quick questions about your gym routine and quote you?
+Kamran: Sure, just make it quick—I’m between sets.
+
+1. How do you track your membership and expiry date? Ever missed a renewal?
+I buy an annual membership every January, so it’s easy to remember. The gym manager also knows me well and sends me a WhatsApp message a week before it ends. Never missed one.
+
+2. How do you decide your workout and diet — trainer, Instagram/YouTube, or guessing?
+Neither—at this point, it’s just years of experience. I run a standard push-pull-legs split and adjust weights based on how my joints feel. For diet, I eat clean home-cooked food, keep portions controlled, and don’t overcomplicate it.
+
+3. Ever unsure if your exercise form is correct? What did you do?
+Not anymore, though I’m careful with heavy shoulder presses because of an old rotator cuff issue. If something feels off, I drop the weight immediately and warm up properly.
+
+4. Why do people quit the gym? What would bring them back?
+No discipline. Everyone joins in January or right before a wedding, goes too hard in week one, gets sore, and quits. Honestly, nothing brings them back until the next big event unless they build a real habit.
+
+5. If an app gave personal workout+diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
+Probably not, to be honest. I like keeping my phone in my locker while I train, and I already know what works for my body. An app like that sounds great for beginners, though.
+
+## Interview 5: Zainab, 27 — Freelance Designer (On-and-off gym goer for 3 years)
+Interviewer: Hi! Mind if I ask you a few questions about your gym experience and quote your answers?
+Zainab: Not at all, go right ahead!
+
+1. How do you track your membership and expiry date? Ever missed a renewal?
+I usually take a photo of the paper receipt they give me, which immediately gets buried in my camera roll. I’ve missed renewals plenty of times—mostly because once it expires, I tell myself I’ll renew "next Monday," and then I end up taking a whole month off.
+
+2. How do you decide your workout and diet — trainer, Instagram/YouTube, or guessing?
+TikTok and YouTube fitness influencers, 100%. I’ll see a "15-minute glute workout" or a "what I eat in a day" video and try it for a week until I get bored and switch to something else.
+
+3. Ever unsure if your exercise form is correct? What did you do?
+Yes, especially with hip thrusts and Romanian deadlifts—I often feel it in my lower back instead of my legs. I usually just look up "why does my lower back hurt during RDLs" on Google when I get home, because I’m too shy to ask anyone at the gym.
+
+4. Why do people quit the gym? What would bring them back?
+Intimidation and boredom. Walking into the free-weights section when it’s crowded feels intimidating, and doing the same treadmill routine gets boring fast. A welcoming community or having a clear plan so you walk in knowing exactly what to do would bring me back faster.
+
+5. If an app gave personal workout+diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
+Yes, I’d definitely download it! The form check feature alone would give me so much more confidence to use the free weights without feeling like people are watching me mess up.
 
 ## Themes across interviews
 [TO COMPLETE after interviews 2–5: common problems, quotes, how each
