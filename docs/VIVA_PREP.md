@@ -43,7 +43,7 @@ Do not invent numbers.]
 
 **Why this database / model / library?**
 Supabase Postgres: free tier, Auth + RLS built in, Singapore region near
-Lahore, SQL migrations versioned in repo. Gemini `gemini-3.5-flash-lite`: free
+Lahore, SQL migrations versioned in repo. Groq `openai/gpt-oss-120b`: free
 tier, fast, multimodal (text + vision in one model), JSON mode. zod:
 one schema validates forms, API input and AI output. Next.js Path A per
 guide: one deployment on Vercel, server actions keep secrets server-side.

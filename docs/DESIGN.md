@@ -2,7 +2,7 @@
 
 Live: https://forge-fitness-omega-one.vercel.app · Next.js 16 (App Router) +
 Supabase Postgres/Auth/RLS + Vercel (functions in Singapore, `sin1`) +
-Google Gemini (`gemini-3.5-flash-lite`) + Gmail SMTP.
+Groq (`openai/gpt-oss-120b`) + Gmail SMTP.
 
 ## 1. User stories with acceptance criteria
 
@@ -116,7 +116,7 @@ flowchart LR
     AI[src/lib/ai.ts + prompts.ts<br/>+ ai-features.ts schemas]
   end
   DB[(Supabase Postgres<br/>Auth + RLS)]
-  GEM[Gemini API<br/>gemini-3.5-flash-lite]
+  GEM[Groq API<br/>llama-3.3-70b]
   SMTP[Gmail SMTP]
   PUB & POR & ADM -->|HTTPS| SA & API
   SA & API --> LIB --> DB

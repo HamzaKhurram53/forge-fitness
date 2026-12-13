@@ -26,7 +26,7 @@ export const env = {
   gatewayWebhookSecret: process.env.PAYMENT_GATEWAY_WEBHOOK_SECRET || "",
   // AI provider (Google Gemini). Server only — never NEXT_PUBLIC_.
   aiApiKey: process.env.AI_API_KEY || "",
-  aiModel: process.env.AI_MODEL || "gemini-3.5-flash-lite",
+  aiModel: process.env.AI_MODEL || "openai/gpt-oss-120b",
 };
 
 export const supabaseConfigured = () => Boolean(env.supabaseUrl && env.supabaseAnonKey);
@@ -44,7 +44,7 @@ export function integrationStatus() {
     { name: "Email (Gmail SMTP, or Resend later)", ok: emailConfigured(), hint: "SMTP_USER / SMTP_PASS (Gmail app password). Resend needs a verified domain." },
     { name: "Google Sheets sync", ok: sheetsConfigured(), hint: "GOOGLE_SERVICE_ACCOUNT_EMAIL / GOOGLE_PRIVATE_KEY / GOOGLE_SHEET_ID" },
     { name: "Cron secret", ok: Boolean(env.cronSecret), hint: "CRON_SECRET" },
-    { name: "AI features (Google Gemini)", ok: aiConfigured(), hint: "AI_API_KEY / AI_MODEL — server only, never share" },
+    { name: "AI features (Groq)", ok: aiConfigured(), hint: "AI_API_KEY / AI_MODEL — server only, never share" },
     { name: "Online card gateway", ok: false, hint: "Not live — needs a Safepay/PayFast merchant account (see DEPLOYMENT.md)" },
   ];
 }

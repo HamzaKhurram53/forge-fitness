@@ -122,7 +122,7 @@ feedback buttons.**
 |---|---|---|---|
 | Route | `/portal/coach` | `/portal/form-check` | `/admin/retention` |
 | Technique | Structured text generation, history-aware | Vision + structured generation | Prediction/classification over computed signals + message drafting |
-| Model/API | Google Gemini `gemini-3.5-flash-lite` (REST, JSON mode, temp 0.4) via `src/lib/ai.ts` | Same, multimodal inline image | Same |
+| Model/API | Groq `openai/gpt-oss-120b` (REST, JSON mode, temp 0.4) via `src/lib/ai.ts` | Same, multimodal inline image | Same |
 | Input | Goal, experience, days/week, session length, equipment, limitations, weight/height/age/sex, diet preference + attendance streak/visits + previous plan summary | Exercise + photo (browser-compressed ≤1280px JPEG; server validates type/size) | Server-computed signals per member: days since check-in, visits last vs previous 30 days, streak, days to expiry, status, plan, PT flag |
 | Output (zod-verified JSON) | Summary, weekly schedule (day/focus/exercises sets×reps/rest), nutrition (kcal, protein/carbs/fats, water, Pakistani meal ideas), progression + safety notes | Exercise detected, score 1–10, what's good, corrections with cues, safety warnings, confidence, disclaimer | Summary + at-risk list (risk level, reasons, suggested action, drafted WhatsApp message) |
 | Verification | `CoachPlan` zod schema in `src/lib/ai-features.ts`; retry once; friendly error otherwise | `FormCheckResult` schema; low-confidence + retake advice for unclear photos | `RetentionResult` schema; member IDs validated against real member list, names/phones taken from DB, never from AI |
@@ -181,7 +181,7 @@ Path A (Next.js full-stack), as recommended by the guide.
 | Backend | Next.js server actions + route handlers (Node.js) — all business logic, AI calls and DB access server-side |
 | Database | Supabase Postgres (Singapore region) with Row Level Security; SQL migrations in `supabase/migrations/` |
 | Auth | Supabase Auth (admin email/password; members roll-number login mapped server-side; forced temp-password change) |
-| AI | Google Gemini API (`gemini-3.5-flash-lite`, free tier) via REST `fetch`, no SDK; zod validation |
+| AI | Groq API (`openai/gpt-oss-120b` text, `qwen3.8-27b` vision, free tier) via REST `fetch`, no SDK; zod validation |
 | Email | Gmail SMTP (nodemailer) from the gym Gmail account with an app password |
 | Hosting | Vercel (Hobby, free subdomain, functions in Singapore `sin1`), Vercel Cron for daily jobs |
 | Validation | zod on every form/API/AI output |
@@ -199,7 +199,7 @@ flowchart LR
     CRON[Vercel Cron 21:00 PKT<br/>/api/cron/daily]
   end
   DB[(Supabase Postgres<br/>+ Auth + RLS)]
-  GEM[Google Gemini API<br/>gemini-3.5-flash-lite]
+  GEM[Groq API<br/>llama-3.3-70b]
   SMTP[Gmail SMTP<br/>welcome / reminders / reports]
   UI -->|HTTPS| SA
   SA --> DB
