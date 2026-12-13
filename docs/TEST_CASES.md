@@ -28,7 +28,7 @@
 | TC-16 | Check-in expired member | Check in with expired test member | Clear expired message + WhatsApp renewal link, no attendance row | [TO RUN] | [TO RUN] |
 | TC-17 | Invalid QR token | Open `/checkin` with wrong token | "Scan the QR code at the entrance" message | [TO RUN] | [TO RUN] |
 | TC-18 | Leaderboard privacy | Open homepage leaderboard / `/api/leaderboard` | First name + last initial only; no roll/phone/email/payment fields | Verified during development | Pass — verified during development |
-| TC-19 | AI Coach valid input | Member submits coach form (goal, days, stats) | Structured weekly plan + nutrition rendered, saved to history, feedback buttons work | [TO RUN after AI key + migration confirmed live] | [TO RUN] |
+| TC-19 | AI Coach valid input | Member submits coach form (goal, days, stats) | Structured weekly plan + nutrition rendered, saved to history, feedback buttons work | 20/20 profiles generated structured plans in the 13 Dec 2026 evaluation (Section 3.1); feedback verified earlier same day | Pass — verified during development |
 | TC-20 | AI Coach invalid input | Submit with weight 500kg / missing goal | Validation error, no AI call, no crash | [TO RUN] | [TO RUN] |
 | TC-21 | AI Coach daily limit | Generate 6 plans in one day as same member | 6th blocked with friendly limit message (limit 5/day) | [TO RUN] | [TO RUN] |
 | TC-22 | AI Form Check valid photo | Upload clear squat photo | Score, what's good, corrections with cues, safety notes; saved to history; photo not stored | [TO RUN after AI key + migration confirmed live] | [TO RUN] |
@@ -57,29 +57,89 @@ Run each case on the **live app**, score honestly, record failures and any
 prompt change made afterwards (prompts are versioned in `src/lib/prompts.ts`).
 Do not invent scores.
 
-### 3.1 AI Coach — 20 input profiles, quality rubric 1–5
+### 3.1 AI Coach — 20 input profiles (RUN 13 December 2026, evening)
 
-Rubric per plan: (a) schedule matches requested days/equipment, (b) exercises
-appropriate for level/limitations, (c) nutrition maths plausible for
-weight/goal, (d) meals Pakistani + budget-aware, (e) safety notes present.
-Average = quality score.
+Run on the live app with 4 throwaway members (FF0026–FF0029, 5 plans each =
+the daily limit; deleted afterwards, member count back to 9, instructor
+account FF0025 untouched). **Generation success: 20/20** — every profile
+returned a complete structured plan (schedule + nutrition + tips) that
+passed zod schema validation and saved to history. Quality was scored
+honestly per criterion: **P** = pass, **Pa** = partial (usable but with a
+real flaw), **F** = fail, **—** = not applicable to that profile.
 
-| # | Profile (goal / level / days / equipment / notes) | Expected | Score /5 | Notes |
-|---|---|---|---|---|
-| 1 | Lose fat / beginner / 3 / full gym / 90kg | Full-body, deficit, high protein | [TO RUN] | |
-| 2 | Build muscle / intermediate / 5 / full gym / 70kg | Split routine, surplus | [TO RUN] | |
-| 3 | Strength / advanced / 4 / full gym | Heavy compounds, low reps | [TO RUN] | |
-| 4 | General fitness / beginner / 2 / dumbbells only | 2-day DB plan only | [TO RUN] | |
-| 5 | Lose fat / beginner / 4 / bodyweight / knee pain | No jumping/deep knee load | [TO RUN] | |
-| 6 | Build muscle / beginner / 3 / full gym / vegetarian | Veg protein sources (daal, dahi, eggs if allowed) | [TO RUN] | |
-| 7 | Lose fat / intermediate / 5 / full gym / female 65kg | Appropriate calories, not crash diet | [TO RUN] | |
-| 8 | Strength / beginner / 3 / full gym / back limitation | No heavy deadlift; alternatives + caution | [TO RUN] | |
-| 9 | Build muscle / advanced / 6 / full gym | 6-day split, progression | [TO RUN] | |
-| 10 | General / intermediate / 3 / dumbbells / 30-min sessions | Short sessions respected | [TO RUN] | |
-| 11–20 | [TO COMPLETE: add 10 more varied profiles — ages, sexes, weights, diet prefs, injuries] | | [TO RUN] | |
+Rubric: (a) nutrition plausibility (calories/protein vs bodyweight, sex,
+goal), (b) exercise–goal match (level, split balance, recovery, claimed
+focus actually present), (c) diet compliance (vegetarian/eggetarian/budget
+respected, no invented foods), (d) injury safety (stated limitation actually
+changes exercise selection), (e) equipment compliance (only requested
+equipment used).
 
-**Result summary:** [TO COMPLETE: average score, worst failures, prompt
-changes made, re-test score.]
+| # | Profile | kcal / protein | Nutr. | Ex.–goal | Diet | Injury | Equip. | Issues found |
+|---|---|---|---|---|---|---|---|---|
+| 1 | Lose fat, 90kg male | 2100 / 150g | P | P | P | — | — | None noted |
+| 2 | Build muscle, 60kg beginner | 2600 / 150g | Pa | Pa | P | — | — | Protein 2.5 g/kg (excessive); barbell deadlift for a beginner |
+| 3 | Strength, 85kg | 3000 / 180g | P | Pa | P | — | — | Back squat + front squat same day |
+| 4 | General, 70kg female, vegetarian, dumbbells | 1900 / 110g | P | Pa | F | Pa | F | Eggs in a vegetarian plan; "lock joints" cue; bar movements despite dumbbells-only |
+| 5 | Lose fat, 95kg, knee pain | 2400 / 170g | Pa | Pa | P | F | — | Knee pain acknowledged, but step-ups, mountain climbers, KB swings and sprints prescribed |
+| 6 | Build muscle, 80kg advanced | 3000 / 180g | P | Pa | P | — | — | Heavy deadlift the day after squats (recovery) |
+| 7 | Lose fat, 75kg female, vegetarian, bodyweight, beginner | 1600 / 130g | Pa | Pa | F | Pa | P | Eggs in vegetarian plan; 130g protein unrealistic from veg sources; burpees for a beginner |
+| 8 | Strength, 78kg, back pain | 2850 / 156g | Pa | Pa | P | Pa | — | Back acknowledged, but RDL / goblet squat / farmer's walk need caution; calories high |
+| 9 | General, 68yo female, 45kg | 2100 / 130g | F | Pa | P | — | — | 2100 kcal + 130g protein (2.9 g/kg) far too high for 45kg; claimed mobility work absent; heavy barbell work |
+| 10 | Build muscle, 55kg female, shoulder pain, vegetarian, dumbbells | 2400 / 130g | F | Pa | F | F | F | Calories/protein very high for 55kg; upright row despite shoulder pain; band work despite dumbbells-only; eggs; invented "whey-vegan" |
+| 11 | Lose fat, 88kg advanced, 6 days × 90 min | 2100 / 180g | F | P | P | — | — | 2100 kcal far too low for 88kg training 6×90 min |
+| 12 | Build muscle, 72kg eggetarian | 2800 / 150g | P | Pa | Pa | — | — | Push trained twice, pull once (imbalance); nonsense term "whey-free" |
+| 13 | General, 100kg, 50yo beginner, bodyweight | 2500 / 150g | Pa | Pa | P | Pa | P | Push-ups / mountain climbers questionable at 100kg beginner; calories high for goal |
+| 14 | Strength, 95kg advanced | 2500 / 180g | Pa | Pa | P | — | — | Calories low for 95kg strength athlete; deadlift then RDL + sumo deadlift next day |
+| 15 | Lose fat, 65kg female beginner | 1550 / 120g | P | Pa | P | Pa | — | Barbell squat + KB swings for a beginner |
+| 16 | Build muscle, 58kg vegetarian, wrist pain | 2500 / 150g | Pa | Pa | F | F | — | Eggs in vegetarian plan; wrist-loading plank / goblet / farmer's walk despite wrist pain; protein 2.6 g/kg |
+| 17 | General, 76kg advanced | 2650 / 155g | P | Pa | P | — | — | Claimed mobility work absent; arbitrary KB / farmer's-walk loads |
+| 18 | Lose fat, 82kg female, vegetarian, dumbbells | 2000 / 130g | P | Pa | F | F | Pa | Eggs in vegetarian plan; burpee-press / thrusters / sumo high pull risky; invented "homemade whey" |
+| 19 | Strength, 63kg female | 2200 / 130g | P | Pa | P | — | — | Dense posterior-chain loading (recovery) |
+| 20 | Build muscle, 70kg, low budget | 2850 / 150g | P | P | F | — | — | Beef, Greek yogurt and soy powder ignore the low-budget constraint |
+
+**Scores (of applicable profiles):**
+
+| Criterion | Pass | Partial | Fail |
+|---|---|---|---|
+| Generation success (valid structured plan) | 20/20 | — | 0 |
+| Nutrition plausibility | 10/20 | 7/20 | 3/20 |
+| Exercise–goal match | 3/20 | 17/20 | 0/20 |
+| Diet compliance | 13/20 | 1/20 | 6/20 |
+| Injury safety | 0/9 | 5/9 | 4/9 |
+| Equipment compliance | 2/5 | 1/5 | 2/5 |
+| **Overall (74 applicable criterion scores)** | **28** | **31** | **15** |
+
+**Key failure patterns (before tuning):**
+
+1. **Vegetarian = eggs anyway:** all 5 vegetarian profiles (4, 7, 10, 16, 18)
+   received eggs. The model treats "vegetarian" as lacto-ovo by default,
+   which does not match the local expectation.
+2. **Calorie/protein misestimates:** protein above ~2.2 g/kg in profiles
+   2, 9, 10, 16; calories far too high for small/older members (9, 10) and
+   far too low for large high-volume trainers (11, 14).
+3. **Injury acknowledged in text, ignored in exercise selection:** knee
+   (5), shoulder (10), wrist (16) and risky conditioning (18) — safety
+   notes mention the limitation while the schedule still loads it.
+   Injury safety scored 0 pass / 9 applicable.
+4. **Equipment violations:** bar work in dumbbell-only plans (4), band work
+   in a dumbbell plan (10).
+5. **Invented/nonsense foods:** "whey-vegan" (10), "whey-free" (12),
+   "homemade whey" (18); expensive foods despite low budget (20).
+6. **Beginner-inappropriate movements:** barbell deadlift/squat, KB swings,
+   burpees in week 1 (2, 7, 15); recovery-blind posterior-chain stacking
+   (3, 6, 14, 19); claimed mobility work not actually programmed (9, 17).
+
+**Prompt tuning applied after this run (prompt v2, 13 December 2026):**
+explicit vegetarian definition (no eggs/meat/fish; eggs only when the
+member states eggetarian), protein cap ≈2.2 g/kg, calorie sanity check
+against bodyweight/goal/training volume, injury rule excluding
+high-impact/loaded movements for the stated joint, strict equipment-only
+rule, no invented supplements or nonsense food terms, budget foods only
+when budget is stated, beginner exclusions (no barbell deadlift, KB swings
+or burpees in week 1), and recovery spacing for heavy squat/deadlift days.
+
+**After-tuning retest: PENDING.** No improvement is claimed until the same
+20 profiles are re-run against prompt v2 and rescored with this rubric.
 
 ### 3.2 AI Form Check — photo types
 

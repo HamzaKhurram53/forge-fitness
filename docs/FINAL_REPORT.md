@@ -1,6 +1,6 @@
 # Final Report — FORGE FITNESS: AI-Powered Gym Management & Coaching System
 
-**Student:** Hamza — [70177844, BS-RAI(A)]
+**Student:** Hamza — [TO COMPLETE: student ID, class/section, group members if any]
 **Live application:** https://forge-fitness-omega-one.vercel.app
 **Repository:** https://github.com/HamzaKhurram53/forge-fitness
 **Date:** 13 December 2026
@@ -372,14 +372,50 @@ plus API endpoint tests with recorded request/response evidence.]
 
 ### 6.4 AI evaluation set
 
-Designed in `docs/TEST_CASES.md`: 20 AI Coach input profiles scored with a
-1–5 rubric (schedule fit, appropriateness, nutrition plausibility,
-Pakistani/budget meals, safety notes); 10 AI Form Check photo types with
-expected outcomes (including blurry/no-person/wrong-exercise cases that
-must return low confidence); 10 AI Retention member scenarios with
-expected risk levels. [TO COMPLETE: run the evaluation set on the live
-app and record average scores, pass rates, worst failures, and any prompt
-changes made afterwards. Do not invent numbers.]
+The AI Coach evaluation was run on the live app on the evening of
+13 December 2026: 20 varied input profiles (goal, sex, age, bodyweight,
+experience, equipment, diet preference, injuries, budget) generated through
+4 throwaway members at the 5-plans/day limit (deleted afterwards; no real
+member data altered, instructor account untouched). Full table and rubric
+in `docs/TEST_CASES.md` Section 3.1.
+
+**Generation success was 20/20** — every profile returned a complete
+structured plan passing zod schema validation. Quality, scored honestly
+per criterion (pass / partial / fail), was weaker:
+
+| Criterion | Pass | Partial | Fail |
+|---|---|---|---|
+| Nutrition plausibility | 10/20 | 7/20 | 3/20 |
+| Exercise–goal match | 3/20 | 17/20 | 0/20 |
+| Diet compliance | 13/20 | 1/20 | 6/20 |
+| Injury safety | 0/9 | 5/9 | 4/9 |
+| Equipment compliance | 2/5 | 1/5 | 2/5 |
+
+Main failure patterns: eggs prescribed in **all 5 vegetarian profiles**
+(the model defaults to lacto-ovo vegetarian); protein above ~2.2 g/kg and
+calories badly misjudged at bodyweight extremes (2,100 kcal for a 45kg
+68-year-old woman; the same 2,100 kcal for an 88kg advanced member
+training 6×90 minutes); injuries acknowledged in the safety text but still
+loaded in the schedule (step-ups/sprints with knee pain, upright rows with
+shoulder pain, wrist-loaded carries with wrist pain — injury safety scored
+zero passes); equipment violations (bar work in dumbbell-only plans);
+invented foods ("whey-vegan", "homemade whey") and expensive foods despite
+a stated low budget; beginner-inappropriate movements (barbell deadlift,
+kettlebell swings, burpees in week 1).
+
+In response, the Coach prompt was tuned (prompt v2, 13 December 2026):
+vegetarian explicitly defined as no eggs/meat/fish (eggs only for
+eggetarian), protein capped at ≈2.2 g/kg, a calorie sanity check against
+bodyweight/goal/training volume, exclusion of high-impact/loaded movements
+for a stated injured joint, strict equipment-only programming, no invented
+supplements, budget-only foods when budget is stated, beginner movement
+exclusions, and recovery spacing between heavy squat/deadlift days.
+**The after-tuning retest of the same 20 profiles is still pending; no
+improvement is claimed until it is run and rescored.**
+
+[TO COMPLETE: AI Form Check 10-photo evaluation and AI Retention
+10-scenario evaluation, designed in docs/TEST_CASES.md Sections 3.2–3.3;
+after-tuning Coach retest.]
 
 ### 6.5 User testing and device testing
 
