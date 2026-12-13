@@ -16,27 +16,32 @@ Semester-project documentation: [Proposal](docs/PROPOSAL.md) ·
 [Interviews](docs/INTERVIEWS.md) ·
 [Test cases & AI evaluation](docs/TEST_CASES.md) ·
 [Viva prep](docs/VIVA_PREP.md) ·
-[Final report (PDF, 18 figures)](docs/FINAL_REPORT_from_docx.pdf) ·
+[Final report (PDF, 18 figures)](docs/FINAL_REPORT.pdf) ·
 [Final report (DOCX)](docs/FINAL_REPORT.docx) ·
 [Presentation (PPTX)](docs/PRESENTATION.pptx) · [Presentation (PDF)](docs/PRESENTATION.pdf)
 
 ## Evaluator test account
 
-[TO COMPLETE: instructor test account — create a dedicated test member (and,
-if the instructor requires it, a test admin/reception login) with sample
-data, and put the roll number/email + password here only in the submitted
-copy. Do not publish real member or admin credentials.]
+A dedicated instructor demo member exists on the live system: roll
+number **FF0025** (pending, no payment recorded; portal, AI Coach and AI
+Form Check all usable). The temporary password is supplied to the
+instructor in the submitted copy only and is not published in this
+repository; first login forces a password change. No test admin login is
+provided — the admin account is the gym owner's private login, and admin
+features (including AI Retention) are shown in the demo video/viva.
 
 ## AI-tool usage declaration
 
-[TO COMPLETE — Hamza to confirm wording: An AI coding assistant was used
-during development as a learning and productivity aid — to help write,
-debug, test and deploy code under Hamza's direction, and to draft
-documentation from the real codebase. Requirements, business decisions,
-testing on real devices, user interviews and operation of the live gym are
-Hamza's. Hamza can explain and modify the submitted code. User interviews,
-quotes and test results in the documentation are genuine and marked
-[TO COMPLETE] until done.]
+An AI coding assistant was used during development as a learning and
+productivity aid — to help write, debug, test and deploy code under
+Hamza's direction, and to draft documentation from the real codebase and
+real test runs. Requirements, business decisions, pricing, testing on
+real devices, and operation of the live gym are Hamza's. Test results in
+the documentation were actually run and are recorded with dates in
+`docs/TEST_CASES.md`; work not yet done (genuine member interviews, user
+testing, demo video, problem diary, after-tuning AI retest) is marked
+[TO COMPLETE] / [TO RUN] and no results are claimed for it. Hamza can
+explain and modify the submitted code.
 
 ## Confirmed setup (Hamza's decisions)
 
@@ -116,8 +121,10 @@ Monthly expenses tracked: **rent, salaries, electricity** (plus any other expens
 
 ## AI features
 
-Three AI features (added 2026-12-13) use the **Google Gemini API**
-(`AI_API_KEY` / `AI_MODEL`, server-only env vars; free tier). All provider
+Three AI features (added 2026-12-13) use the **Groq API**
+(`AI_API_KEY` / `AI_MODEL`, server-only env vars; free tier;
+`openai/gpt-oss-120b` for text, `qwen3.8-27b` for vision — switched from
+Google Gemini on 13 Dec 2026 after Google blocked free-tier keys). All provider
 code lives in `src/lib/ai.ts`; versioned system prompts in
 `src/lib/prompts.ts`; zod input/output schemas and data access in
 `src/lib/ai-features.ts`. Every feature follows the same pipeline:
@@ -219,7 +226,7 @@ See [.env.example](.env.example) for the full annotated list. Exactly these:
 `EMAIL_FROM` (optional), `ADMIN_REPORT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_EMAIL`,
 `GOOGLE_PRIVATE_KEY`, `GOOGLE_SHEET_ID`, `RESEND_API_KEY` (optional later, blank for now),
 `PAYMENT_GATEWAY_WEBHOOK_SECRET` (optional), and `AI_API_KEY` / `AI_MODEL`
-(Google Gemini, server-only; if `AI_API_KEY` is blank the AI pages show a
+(Groq, server-only; if `AI_API_KEY` is blank the AI pages show a
 friendly "being set up" message).
 
 `GOOGLE_PRIVATE_KEY` must stay on one line in quotes with literal `\n` sequences; the app

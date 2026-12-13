@@ -8,9 +8,11 @@
 > Evidence note: this report describes a system built and running for a real
 > gym in DHA Phase 3, Lahore. Only results actually observed are reported as
 > results. Items marked **[TO COMPLETE]** or **[TO RUN]** are genuine work
-> still to be done by Hamza (interviews, user testing, after-tuning AI retest,
-> screenshots, instructor test account); nothing in those sections has been
-> invented.
+> still to be done by Hamza (genuine member interviews, user testing,
+> after-tuning AI retest, demo video, problem diary); nothing in those
+> sections has been invented. Screenshots (18 figures in the DOCX/PDF),
+> the instructor test account (FF0025), the AI evaluation (27 inputs) and
+> the API/functional test pass of 13 Dec 2026 are complete and recorded.
 
 ## Table of contents
 
@@ -269,8 +271,9 @@ server-side. Pages are server components, mutations are server actions,
 and a few route handlers serve public/cron needs (`/api/join`,
 `/api/leaderboard`, `/api/cron/daily`, CSV export). Every protected entry
 checks authentication server-side (`requireMember()` / `requireStaff()` /
-cron secret). [TO COMPLETE: insert architecture diagram screenshot/export
-from docs/DESIGN.md Mermaid diagram.]
+cron secret). The architecture diagram is Figure 2 in
+`docs/FINAL_REPORT.docx` (drawn from this section and the Mermaid diagram
+in `docs/DESIGN.md`).
 
 ### 4.2 Database schema
 
@@ -408,9 +411,15 @@ logged) and daily/monthly owner reports via cron at 21:00 PKT; homepage
 statically generated with hourly revalidation and functions co-located
 with the database for speed.
 
-[TO COMPLETE: insert screenshots — homepage, join form, portal dashboard,
-AI Coach result, AI Form Check result, admin dashboard, AI Retention
-result.]
+Screenshots: 15 live-system screenshots captured by Hamza on 13 Dec 2026
+(homepage hero, feature cards, plans/pricing, exercises, nutrition
+calculator, leaderboard, badges, join form, member-portal login, staff
+login, admin dashboard with member phone numbers redacted, member portal
+dashboard, AI Coach saved plan, AI Form Check upload interface, AI
+Retention with WhatsApp draft) are Figures 4–18 in
+`docs/FINAL_REPORT.docx` / `docs/FINAL_REPORT.pdf`, alongside the logo
+(Figure 1), architecture diagram (Figure 2) and the AI Form Check
+evaluation test-input photo (Figure 3).
 
 ## 6. Testing
 
@@ -454,12 +463,28 @@ provider, carries the feature.
 
 ### 6.3 Still to run
 
-[TO RUN: remaining functional cases in docs/TEST_CASES.md — join
-validation and rate limit, invalid admin login, portal data isolation
-(member A vs B), early/late renewal, duplicate-payment guard, expired
-check-in, invalid QR token, AI invalid input, AI daily limits, invalid
-file upload, unclear photo, expiry-reminder case, full responsive pass —
-plus API endpoint tests with recorded request/response evidence.]
+A curl-based functional/API pass was run against the live URL on
+13 Dec 2026 (23:11 PKT; invalid and signed-out requests only — no member
+created, no email sent). Results, recorded in full in
+`docs/TEST_CASES.md` Section 2: homepage HTTP 200 with correct prices;
+join validation rejects missing name, invalid phone/email, past start
+date and invalid plan with HTTP 400 and creates no member; the honeypot
+returns pretend-success; signed-out portal/AI/profile pages redirect
+307 to `/portal/login` and admin pages to `/login`; the leaderboard API
+exposes first name + last initial and visit/badge counts only; cron
+endpoints without the secret return HTTP 401; CSV export signed out
+returns HTTP 401; the payment-gateway webhook returns the documented
+HTTP 501; an invalid check-in token shows the "scan the QR code at the
+gym entrance" message. One honest failure: six rapid join requests from
+one IP did **not** trigger the rate limit (the limiter is per serverless
+instance), recorded as TC-05 not reproduced.
+
+Still [TO RUN] (need signed-in throwaway members or Hamza's devices):
+portal data isolation (member A vs B), early/late renewal,
+duplicate-payment guard, expired-member check-in, AI invalid input, AI
+daily limits, invalid file upload, unclear photo, the expiry-reminder
+case with a test member, wrong-password admin login, and the full 360px
+responsive pass.
 
 ### 6.4 AI evaluation set
 
@@ -541,12 +566,19 @@ allows.]
 
 ### 6.5 User testing and device testing
 
-[TO COMPLETE — must be genuine: at least 5 real target users (gym members)
-use the live app while Hamza observes; record per user the task, where
-they got confused, time taken, and changes made afterwards; consent before
-quoting anyone.] [TO COMPLETE: device/browser testing — phone + laptop,
-Chrome + one other browser, slow-network check, screenshots; Lighthouse
-scores.]
+**User testing — [TO COMPLETE, Hamza task, must be genuine]:** at least
+5 real target users (gym members) use the live app while Hamza observes;
+record per user the task, where they got confused, time taken, and
+changes made afterwards; consent before quoting anyone. This has not
+been done yet and no results are claimed.
+
+**Device/browser testing — partially recorded:** desktop Chrome
+evidence is the owner's 15 live-system screenshots of 13 Dec 2026
+(Figures 4–18); phone evidence is the owner's ongoing phone testing,
+including confirming the always-visible mobile Member portal/Join
+options and the personal-training add-on on 12 Dec 2026. Still
+[TO RUN] by Hamza: second-browser pass, slow-network check, full 360px
+scroll pass, and Lighthouse scores (not runnable in the development VM).
 
 ## 7. Results, discussion and limitations
 
@@ -586,9 +618,11 @@ and gives the owner churn warnings no register can produce.
 - Permanent QR trade-off: a photographed code could be used from home.
 - Shared/wrong member emails can block portal-login auto-creation;
   admin reset/resend is the workaround (resend resets the password).
-- No member profile/settings editing yet; no self-service password reset.
-- AI quality is measured so far by end-to-end passes and in-app feedback,
-  not yet by the full evaluation set (Chapter 6.4); AI advice is general
+- Member profile/settings editing exists (name/phone, own row only);
+  no self-service password reset yet (admin resend is the workaround).
+- AI quality is measured by the 27-input evaluation set (Chapter 6.4)
+  with honest failure patterns; the after-tuning retest is still pending,
+  so no improvement from prompt v2 is claimed yet. AI advice is general
   guidance with disclaimers, not medical advice, and form check sees one
   photo, not movement.
 - Free-tier constraints: Vercel Hobby cron fires within the scheduled
@@ -610,21 +644,23 @@ Future work, in priority order: complete the genuine evidence base
 (interviews, user testing, AI evaluation) and act on findings; connect
 the Google Sheets mirror; reception staff logins; member weight/progress
 tracker feeding AI Coach adaptation from feedback trends; online payments
-via Safepay/PayFast once merchant accounts exist; member profile editing
-and self-service password reset; Urdu UI option; rotating QR option for
+via Safepay/PayFast once merchant accounts exist; self-service password
+reset; Urdu UI option; rotating QR option for
 stricter attendance; and, if usage grows, a paid AI tier or second
 provider behind the same `src/lib/ai.ts` interface.
 
 ## Appendix A: AI-tool usage declaration
 
-[TO COMPLETE — Hamza to confirm wording: An AI coding assistant was used
-during development as a learning and productivity aid — to help write,
-debug, test and deploy code under Hamza's direction, and to draft
-documentation from the real codebase. Requirements, business decisions,
-testing on real devices, user interviews and operation of the live gym
-are Hamza's. Hamza can explain and modify the submitted code. User
-interviews, quotes and test results in this report are genuine and marked
-[TO COMPLETE] / [TO RUN] until done.]
+An AI coding assistant was used during development as a learning and
+productivity aid — to help write, debug, test and deploy code under
+Hamza's direction, and to draft documentation from the real codebase and
+real test runs. Requirements, business decisions, pricing, testing on
+real devices, and operation of the live gym are Hamza's. Test results
+reported here were actually run and are recorded with dates in
+`docs/TEST_CASES.md`; work that has not been done (genuine member
+interviews, user testing, demo video, problem diary, after-tuning AI
+retest) is marked [TO COMPLETE] / [TO RUN] and no results are claimed
+for it. Hamza can explain and modify the submitted code.
 
 ## Appendix B: Links and test account
 
@@ -635,5 +671,8 @@ interviews, quotes and test results in this report are genuine and marked
 - Instructor test account: dedicated demo member created (roll FF0025,
   pending, no payment recorded); credentials are given to the instructor
   in the submitted copy only, not published in this repository.
-- [TO COMPLETE: demo video link (3–5 minutes, recorded by Hamza on the
-  live URL) and presentation slides.]
+- Presentation slides: `docs/PRESENTATION.pptx` / `docs/PRESENTATION.pdf`
+  (12 slides). Explanation-video notebook:
+  `docs/FORGE_FITNESS_Explanation.ipynb` (Google Colab).
+- [TO COMPLETE — Hamza task: demo video link (3–5 minutes, recorded by
+  Hamza on the live URL, using a throwaway demo member, not FF0025).]

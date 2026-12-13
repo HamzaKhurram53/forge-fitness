@@ -124,7 +124,7 @@ flowchart LR
   LIB --> SMTP
 ```
 
-Design rules: browser never calls Gemini or the service-role database
+Design rules: browser never calls the AI provider (Groq) or the service-role database
 client; secrets only in env vars; all AI output zod-verified before storage
 or display; graceful degradation (missing AI key/email/Sheets shows friendly
 messages, core gym system keeps working).
@@ -194,7 +194,7 @@ server-side (`requireMember()` / `requireStaff(role)` / cron secret).
 flowchart LR
   A[1 Input<br/>form / photo / signals] --> B[2 Validate<br/>auth, zod, file type/size,<br/>daily limit]
   B --> C[3 Prepare<br/>attendance history,<br/>previous plan, signals]
-  C --> D[4 AI model<br/>Gemini JSON mode<br/>src/lib/ai.ts]
+  C --> D[4 AI model<br/>Groq JSON mode<br/>src/lib/ai.ts]
   D --> E[5 Verify<br/>zod schema,<br/>one stricter retry]
   E --> F[6 Store<br/>result + model +<br/>timestamp]
   F --> G[7 Present<br/>designed UI +<br/>feedback buttons]
@@ -210,8 +210,9 @@ form-check photo discarded after analysis.
 ## 6. Wireframes / screens
 
 Text wireframes of the key screens (mobile-first, ~360px; desktop widens
-the same cards into 2-column grids). [TO COMPLETE: add screenshots of the
-live screens for the report/slides — the live app is the evidence.]
+the same cards into 2-column grids). Live screenshots of these screens
+(captured by Hamza, 13 Dec 2026) are Figures 4–18 in
+`docs/FINAL_REPORT.docx` / `docs/FINAL_REPORT.pdf`.
 
 ### Public homepage `/`
 ```

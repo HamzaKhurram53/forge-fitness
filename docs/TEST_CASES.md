@@ -13,10 +13,10 @@
 | TC-01 | Public homepage loads | Open live URL on phone + laptop | 3D homepage, plans/prices (7000/20000/40000/84000, admission 3000, PT 15000), timings 10 AM–11 PM, join form visible | Homepage verified loading with correct prices/timings after deploys | Pass — verified during development |
 | TC-02 | Join with valid data | Submit join form (test member, Monthly) | Pending member created, success message with total due PKR 10,000, welcome email with roll + temp password | Verified with throwaway members during development (deleted after) | Pass — verified during development |
 | TC-03 | Join with PT add-on | Tick personal training, submit | Total due includes +PKR 15,000 (Monthly+PT+admission = 25,000); admin shows PT badge | Verified during development | Pass — verified during development |
-| TC-04 | Join validation | Submit with missing name / invalid phone / invalid email | Clear validation errors, no member created | [TO RUN] | [TO RUN] |
-| TC-05 | Join spam protection | Submit join form 6+ times quickly from same IP | Rate limit message after 5/hour | [TO RUN] | [TO RUN] |
+| TC-04 | Join validation | Submit with missing name / invalid phone / invalid email | Clear validation errors, no member created | Run 13 Dec 2026 23:11 PKT via curl `POST /api/join` (invalid payloads only, no member created): missing name → HTTP 400; invalid phone/email → HTTP 400 "Enter a valid mobile number"; past start date → HTTP 400 "Start date cannot be in the past."; invalid plan → HTTP 400. Honeypot field filled → HTTP 200 pretend-success, no member created. Note: missing-name message is raw zod wording ("Too small: expected string to have >=2 characters") — understandable but not polished | Pass (message wording noted) |
+| TC-05 | Join spam protection | Submit join form 6+ times quickly from same IP | Rate limit message after 5/hour | Attempted 13 Dec 2026 via curl: 6 rapid invalid `POST /api/join` requests from one IP; the 6th still returned HTTP 400 validation, not HTTP 429. The limiter is per serverless instance (`hits` Map in `src/app/api/join/route.ts`), so requests landing on different Vercel instances each get a fresh counter — the limit did not trigger in this test | Not reproduced — remains [TO RUN] in browser; known per-instance limitation |
 | TC-06 | Admin login valid | Sign in at `/login` with admin email/password | Admin dashboard opens | Verified by owner after gym-email migration | Pass — verified during development |
-| TC-07 | Admin login invalid | Wrong password | Generic error, no dashboard, email not revealed on page | [TO RUN] | [TO RUN] |
+| TC-07 | Admin login invalid | Wrong password | Generic error, no dashboard, email not revealed on page | Partially checked 13 Dec 2026: `GET /login` → HTTP 200, page shows generic "Admin email" placeholder and Show/Hide password; the admin email address does not appear in the page HTML (grep count 0). Wrong-password submission itself was not run (server action, not curl-testable here) | Partial — page check Pass; wrong-password case [TO RUN] by Hamza |
 | TC-08 | Member portal first login | Sign in with roll + temp password 12345678 | Forced password change, then dashboard; roll not shown inside portal | Verified with throwaway members during development | Pass — verified during development |
 | TC-09 | Portal login formats | Sign in as FF0001, ff-0001, with spaces | All accepted for the same member | Verified during development | Pass — verified during development |
 | TC-10 | Portal isolation (A vs B) | Sign in as member A; try to access member B's data (edit URLs/IDs, AI history) | Only A's data visible; B's records inaccessible | [TO RUN — important for viva] | [TO RUN] |
@@ -26,30 +26,46 @@
 | TC-14 | Duplicate payment guard | Double-submit record payment quickly | Only one payment row created | [TO RUN] | [TO RUN] |
 | TC-15 | QR check-in | Scan entrance QR as active member | Checked in, streak/visits shown; second scan same day = "Already checked in today" | Verified with throwaway member during development; owner scan confirmation pending | Pass — verified during development |
 | TC-16 | Check-in expired member | Check in with expired test member | Clear expired message + WhatsApp renewal link, no attendance row | [TO RUN] | [TO RUN] |
-| TC-17 | Invalid QR token | Open `/checkin` with wrong token | "Scan the QR code at the entrance" message | [TO RUN] | [TO RUN] |
+| TC-17 | Invalid QR token | Open `/checkin` with wrong token | "Scan the QR code at the entrance" message | Run 13 Dec 2026 via curl: `GET /checkin?token=<wrong>` → HTTP 200 showing "This check-in link is not valid. Please scan the QR code at the gym entrance." with a link to the member portal; no check-in form offered | Pass |
 | TC-18 | Leaderboard privacy | Open homepage leaderboard / `/api/leaderboard` | First name + last initial only; no roll/phone/email/payment fields | Verified during development | Pass — verified during development |
 | TC-19 | AI Coach valid input | Member submits coach form (goal, days, stats) | Structured weekly plan + nutrition rendered, saved to history, feedback buttons work | 20/20 profiles generated structured plans in the 13 Dec 2026 evaluation (Section 3.1); feedback verified earlier same day | Pass — verified during development |
 | TC-20 | AI Coach invalid input | Submit with weight 500kg / missing goal | Validation error, no AI call, no crash | [TO RUN] | [TO RUN] |
 | TC-21 | AI Coach daily limit | Generate 6 plans in one day as same member | 6th blocked with friendly limit message (limit 5/day) | [TO RUN] | [TO RUN] |
-| TC-22 | AI Form Check valid photo | Upload clear squat photo | Score, what's good, corrections with cues, safety notes; saved to history; photo not stored | [TO RUN after AI key + migration confirmed live] | [TO RUN] |
+| TC-22 | AI Form Check valid photo | Upload clear squat photo | Score, what's good, corrections with cues, safety notes; saved to history; photo not stored | Verified live 13 Dec 2026: squat photo scored 9/10 high confidence in end-to-end test, then 5 evaluation inputs (detection 5/5, Section 3.2); results saved to history with feedback; photo never stored | Pass |
 | TC-23 | Form check invalid file | Upload a PDF / text file | Clear error, no AI call made | [TO RUN] | [TO RUN] |
 | TC-24 | Form check unclear photo | Upload blurry/no-person photo | Low confidence + retake advice, no invented analysis | [TO RUN] | [TO RUN] |
 | TC-25 | Form check daily limit | Run 11 checks in one day | 11th blocked (limit 10/day) | [TO RUN] | [TO RUN] |
-| TC-26 | AI Retention run | Admin runs analysis | Summary + at-risk list with reasons/actions/WhatsApp drafts; wa.me links open correct chats; run saved | [TO RUN after AI key + migration confirmed live] | [TO RUN] |
+| TC-26 | AI Retention run | Admin runs analysis | Summary + at-risk list with reasons/actions/WhatsApp drafts; wa.me links open correct chats; run saved | Verified live 13 Dec 2026 in two evaluation runs (Section 3.3): summary, at-risk list with reasons/actions and WhatsApp drafts rendered, runs saved as "Last saved analysis". Draft links were not clicked/sent during evaluation | Pass (draft-send not exercised) |
 | TC-27 | Retention access control | Open `/admin/retention` signed out / as member | Redirect to login; members cannot access | Signed-out redirect verified at deploy | Pass — verified during development |
 | TC-28 | AI pages signed out | Open `/portal/coach`, `/portal/form-check` signed out | Redirect to `/portal/login` | Verified at deploy (307) | Pass — verified during development |
 | TC-29 | Expiry reminder | Member expiring in exactly 2 days at 21:00 PKT cron | One reminder email sent, logged once; pending members get none | Cron verified running; reminder case [TO RUN with test member] | [TO RUN] |
 | TC-30 | Daily report | Wait for 21:00 PKT cron / check reports page | Report emailed to gym email; figures match admin | First automatic run verified during development | Pass — verified during development |
-| TC-31 | Responsive design | Use site at 360px phone width + laptop; scroll to footer | Header stays fixed, Member portal/Join always visible, no horizontal scroll, tap targets ≥44px | Mobile nav confirmed by owner on phone; full pass [TO RUN] | [TO RUN] |
+| TC-31 | Responsive design | Use site at 360px phone width + laptop; scroll to footer | Header stays fixed, Member portal/Join always visible, no horizontal scroll, tap targets ≥44px | Partial evidence: mobile Member portal/Join always visible confirmed by owner on his phone (12 Dec 2026); 15 desktop screenshots captured by owner 13 Dec 2026 (report Figures 4–18). Full 360px scroll-to-footer pass not yet recorded | Partial — full 360px pass [TO RUN] by Hamza |
 | TC-32 | Exercises + calculator | Open `/#exercises`, switch muscle tabs, enter 80kg/175cm/25y moderate maintain | 58 exercises with animations; calculator shows 2,749 kcal, protein 144g | Calculator example verified in served page during development | Pass — verified during development |
 
 ## 2. API testing
 
-[TO RUN: call each endpoint and record results — e.g. `POST /api/join`
-valid/invalid/rate-limited, `GET /api/leaderboard` field check,
-`/api/cron/daily` without secret → rejected, `/api/export/[kind]` signed
-out → rejected, `/api/webhooks/payment-gateway` → HTTP 501. Attach
-request/response screenshots or a Postman/Thunder Client export.]
+Run 13 December 2026, 23:11 PKT, with `curl` against the live URL
+(invalid/signed-out requests only — no member created, no email sent):
+
+| Request | Result |
+|---|---|
+| `GET /` | HTTP 200 in 0.59s; HTML contains prices 3,000 / 7,000 / 20,000 / 40,000 / 84,000 / 15,000, "10 AM" timings and Exercises section |
+| `GET /login`, `GET /portal/login` | HTTP 200; generic "Admin email" placeholder (admin address absent from HTML); portal asks for roll number |
+| `GET /portal`, `/portal/coach`, `/portal/form-check`, `/portal/profile` (signed out) | HTTP 307 → `/portal/login` (all four) |
+| `GET /admin`, `/admin/retention` (signed out) | HTTP 307 → `/login` |
+| `POST /api/join` missing name / invalid phone+email / past start date / invalid plan | HTTP 400 with validation error each time; no member created |
+| `POST /api/join` honeypot field filled | HTTP 200 pretend-success ("Thanks — we will be in touch."), no member created |
+| `POST /api/join` ×6 rapidly from one IP | 6th request still HTTP 400, not 429 — per-instance limiter did not trigger (see TC-05) |
+| `GET /api/leaderboard` | HTTP 200; fields are name (first name + last initial), monthVisits, streak, totalVisits, badges only — scan found no phone/email/roll/payment fields |
+| `GET /api/cron/daily` and `/api/cron/monthly` without secret | HTTP 401 `{"error":"Unauthorized"}` |
+| `GET /api/export/members` signed out | HTTP 401 "Not signed in" |
+| `POST /api/webhooks/payment-gateway` | HTTP 501 with documented merchant-account message (extension point, as designed) |
+| `GET /checkin?token=<wrong>` | HTTP 200, "This check-in link is not valid. Please scan the QR code at the gym entrance." |
+
+A valid `POST /api/join` was deliberately not re-run in this pass to avoid
+creating a member; valid-join behaviour is evidenced by TC-02/TC-03 and by
+real joins on 13 Dec 2026.
 
 ## 3. AI evaluation plan (guide Section 12.5)
 
@@ -200,5 +216,20 @@ quoting anyone.]
 
 ## 5. Device / browser testing
 
-[TO COMPLETE: phone + laptop, Chrome + one other browser, slow-network
-check; attach screenshots.]
+Real evidence recorded so far:
+
+- **Desktop/laptop (Chrome):** owner captured 15 screenshots of the live
+  system on 13 Dec 2026 — homepage hero, feature cards, plans, exercises,
+  nutrition calculator, leaderboard, badges, join form, portal login, staff
+  login, admin dashboard, member portal, AI Coach plan, AI Form Check,
+  AI Retention — inserted as Figures 4–18 in `docs/FINAL_REPORT.docx`.
+- **Phone:** owner tests on his phone throughout development; mobile menu
+  with always-visible Member portal/Join confirmed on phone 12 Dec 2026;
+  personal-training add-on confirmed working on phone the same day.
+- **Signed-out/access behaviour** verified by curl 13 Dec 2026 (Section 2).
+
+Still [TO RUN] by Hamza: a second browser (e.g. Edge/Firefox/Safari)
+pass, a slow-network (throttled 3G) check, a full 360px scroll-to-footer
+pass (TC-31), and Lighthouse scores (Lighthouse is not available in the
+development VM — its Chromium has no network — so this must be run from
+Hamza's laptop Chrome DevTools).

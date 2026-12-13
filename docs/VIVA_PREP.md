@@ -35,16 +35,22 @@ HTTP 429 → "busy, try again" message. Missing API key → "being set up"
 message; the rest of the gym system keeps working (graceful degradation).
 
 **How accurate is your AI feature? How did you measure that?**
-Honest answer: evaluation set designed in `docs/TEST_CASES.md` (20 coach
-profiles with 1–5 rubric, 10 form-check photo types, 10 retention
-scenarios) + in-app feedback buttons stored per result. [TO COMPLETE: run
-it and quote your real average score / pass rate and one failure you fixed.
-Do not invent numbers.]
+Honest answer with real numbers: evaluation run live on 13 Dec 2026
+(`docs/TEST_CASES.md` Section 3) — 20 Coach profiles generated 20/20
+valid structured plans, but quality scoring was 28 pass / 31 partial /
+15 fail across 74 applicable criteria; Form Check detection 5/5,
+mismatch handling 1/2; Retention flagged 8 members in one run and 2 in
+another the same day. One failure found and fixed in prompt v2: eggs
+appeared in all 5 vegetarian plans, so the prompt now defines vegetarian
+as no eggs/meat/fish (eggs only if eggetarian is stated) — plus a protein
+cap, injury-joint exclusions, strict equipment-only and no invented
+foods. The after-tuning retest is still pending, so do not claim the fix
+is proven yet. In-app feedback buttons also store per-result quality.
 
 **Why this database / model / library?**
 Supabase Postgres: free tier, Auth + RLS built in, Singapore region near
 Lahore, SQL migrations versioned in repo. Groq `openai/gpt-oss-120b`: free
-tier, fast, multimodal (text + vision in one model), JSON mode. zod:
+tier, fast, JSON mode; vision via `qwen3.8-27b`. zod:
 one schema validates forms, API input and AI output. Next.js Path A per
 guide: one deployment on Vercel, server actions keep secrets server-side.
 
@@ -126,7 +132,9 @@ public leaderboard exposes first name + initial only.
 **Performance choices?**
 Homepage static with hourly revalidation, Three.js lazy-loaded, functions in
 Singapore near the database, parallel queries, leaderboard cached ~5 min,
-images compressed client-side. [TO COMPLETE: run Lighthouse and note scores.]
+images compressed client-side. [TO COMPLETE by Hamza: run Lighthouse in
+Chrome DevTools on your laptop and note the scores — it cannot run in
+the development VM.]
 
 **What would you build next?**
 Google Sheets mirror connection, reception logins, weight/progress tracker,

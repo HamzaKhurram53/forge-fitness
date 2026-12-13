@@ -114,7 +114,7 @@ real check-in behaviour — with local payments, local food, and PKR pricing.
 
 Three AI features share one engineered pipeline (guide Stage 6):
 **auth → zod input validation → per-user daily limit → prepare with stored
-history/context → Gemini call → zod output verification (one stricter retry
+history/context → Groq call → zod output verification (one stricter retry
 on invalid JSON) → store result + model + timestamp → designed UI with
 feedback buttons.**
 
@@ -143,11 +143,18 @@ retention combines server-computed behavioural signals with AI judgement and
 message drafting; every result is stored with feedback, creating a quality
 feedback loop.
 
-**Accuracy measurement plan:** a 20-case evaluation set per feature with a
-1–5 quality rubric (coach), expected-outcome photo types (form check) and
-member scenarios with expected risk levels (retention) — designed in
-`docs/TEST_CASES.md`. Results: [TO COMPLETE: run the evaluation set on the
-live app and record scores, failures and prompt changes honestly.]
+**Accuracy measurement plan and results:** the evaluation was run on the
+live app on 13 Dec 2026 — 20 AI Coach profiles, 5 AI Form Check inputs
+and 2 AI Retention live runs (27 inputs, within the guide's 20–50
+requirement), scored honestly in `docs/TEST_CASES.md` Section 3. Coach
+generation succeeded 20/20, but quality scoring found real failures
+(eggs in all 5 vegetarian plans, calorie/protein misestimates, injury
+limitations acknowledged in text but ignored in exercise selection,
+equipment violations, invented foods); Form Check detection was 5/5 with
+mismatch handling 1/2; Retention flagged 8 members in one run and 2 in
+another the same day (variance recorded as a limitation). Prompt v2
+tuning was applied in response; the after-tuning retest is still pending
+and no improvement is claimed until it is run.
 
 ## 7. Features (MoSCoW)
 
@@ -195,11 +202,11 @@ flowchart LR
   end
   subgraph Vercel["Vercel (Singapore sin1)"]
     SA[Server actions + API routes<br/>auth, validation, business logic]
-    AI[src/lib/ai.ts<br/>Gemini REST client]
+    AI[src/lib/ai.ts<br/>Groq REST client]
     CRON[Vercel Cron 21:00 PKT<br/>/api/cron/daily]
   end
   DB[(Supabase Postgres<br/>+ Auth + RLS)]
-  GEM[Groq API<br/>llama-3.3-70b]
+  GEM[Groq API<br/>openai/gpt-oss-120b text<br/>qwen3.8-27b vision]
   SMTP[Gmail SMTP<br/>welcome / reminders / reports]
   UI -->|HTTPS| SA
   SA --> DB
@@ -220,11 +227,18 @@ report logs. Protections: Supabase Auth with hashed passwords (provider),
 RLS policies (members see only their own rows; retention admin-only; anon
 sees only active plans), server-side role checks, secrets only in env vars,
 generic login errors (no account-existence leak). AI privacy: phone/email/
-roll never sent to Gemini; form-check photos analysed in-memory and
+roll never sent to the AI provider; form-check photos analysed in-memory and
 discarded, never stored; retention prompt contains names + behavioural
 signals only, and WhatsApp messages are sent manually by the owner.
-[TO COMPLETE: confirm consent wording for quoting members in interviews/
-user testing, and add a short privacy note if the instructor requires one.]
+Consent wording to use before quoting any member (Hamza must actually
+ask and record the answer): "I am doing a university project about the
+gym system. Can I ask you a few questions / watch you try the member
+portal, and quote your answers anonymously (first name only) in my
+report? You can stop at any time." For AI Form Check photos, separate
+explicit consent is required before any photo is taken or uploaded, and
+the photo is analysed and discarded, never stored. Privacy note: member
+phone, email and roll number are never sent to the AI provider, and
+public pages show first name + last initial only.
 
 ## 11. Top 3 risks & fallbacks
 
@@ -232,7 +246,7 @@ user testing, and add a short privacy note if the instructor requires one.]
    plan). Fallback: structured prompts with safety rules, disclaimers,
    confidence + retake advice, feedback buttons, daily limits, trainer
    supervision messaging; evaluation set to measure quality before demo.
-2. **Free-tier limits** (Gemini quota, Vercel Hobby cron timing, Supabase
+2. **Free-tier limits** (Groq quota, Vercel Hobby cron timing, Supabase
    free project pausing). Fallback: per-user daily AI limits, friendly
    "busy/being set up" errors, provider isolated in one file (`src/lib/ai.ts`)
    to switch models/providers, data still visible in admin if an email/cron
@@ -240,15 +254,25 @@ user testing, and add a short privacy note if the instructor requires one.]
 3. **Members don't adopt the portal/QR** (habit, wrong email addresses).
    Fallback: WhatsApp renewal links, admin manual mark-present, resend
    portal login, leaderboard/badges as motivation; user testing with real
-   members to find friction. [TO COMPLETE: note real adoption observations.]
+   members to find friction. Adoption observations so far (13 Dec 2026):
+   the system holds 12 members (11 active, 1 pending) with real check-ins
+   feeding the public leaderboard and badges; members joined through the
+   website and received portal logins by email once a Gmail app-password
+   failure was diagnosed from the integration log and fixed the same
+   evening; one member's wrong email address on file blocked her welcome
+   email, confirming the wrong-email risk and the admin resend workaround.
 
 ## 12. Timeline
 
-[TO COMPLETE: map to your instructor's announced milestone dates. The system
-was built iteratively and deployed early on Vercel; remaining semester work:
-user interviews → AI evaluation set → user testing with 5 members → GitHub
-repository + README → final report PDF → demo video → slides/viva prep
-(see docs/VIVA_PREP.md).]
+The system was built iteratively and deployed early on Vercel. Done:
+live app, three AI features, AI evaluation set (27 inputs), GitHub
+repository + README, final report (DOCX/PDF, 18 figures), presentation
+slides, instructor test account, Colab explanation notebook. Remaining
+semester work for Hamza: genuine member interviews, user testing with
+5 members, demo video, problem diary, after-tuning AI retest, and viva
+preparation (see `docs/VIVA_PREP.md` and `docs/HAMZA_TASKS.md`).
+[TO COMPLETE by Hamza: map these to your instructor's announced
+milestone dates.]
 
 | Phase | Deliverable |
 |---|---|
@@ -256,9 +280,9 @@ repository + README → final report PDF → demo video → slides/viva prep
 | Propose | This proposal |
 | Design | `docs/DESIGN.md` |
 | Build | Live app on Vercel (done, iterative deploys) |
-| AI | Coach + Form Check + Retention (done; evaluation [TO COMPLETE]) |
-| Test | `docs/TEST_CASES.md` execution + user testing [TO COMPLETE] |
-| Submit | Report PDF, demo video, slides, test account [TO COMPLETE] |
+| AI | Coach + Form Check + Retention (done; evaluation done 13 Dec 2026, 27 inputs; after-tuning retest pending) |
+| Test | `docs/TEST_CASES.md` execution (functional/API pass done 13 Dec 2026; signed-in cases + user testing [TO COMPLETE]) |
+| Submit | Report PDF/DOCX, slides, test account FF0025 (done); demo video [TO COMPLETE] |
 
 ## 13. Idea Quality Test (guide Section 4)
 
@@ -272,7 +296,7 @@ Scored honestly; criterion 1 cannot be a 2 until interviews are done.
 | 4 | More than one AI call / pipeline | 2 | Three features, each validate → context → model → zod-verify → store → feedback |
 | 5 | Data and memory | 2 | Attendance/payment history feeds coach + retention; AI results and feedback stored per member |
 | 6 | Actionable output | 2 | Follow the plan, fix the form cue, message the at-risk member on WhatsApp |
-| 7 | Feasible | 2 | Built and live on free Vercel + Supabase + Gemini free tier |
+| 7 | Feasible | 2 | Built and live on free Vercel + Supabase + Groq free tier |
 | 8 | Differentiated | 2 | Gym's own live data + local payments/food; passes the ChatGPT test (history, storage, workflow) |
 | | **Total** | **15 / 16** | No zero in criteria 1, 3, 7; criterion 1 rises to 2 after genuine interviews |
 
