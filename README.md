@@ -23,7 +23,7 @@ Semester-project documentation: [Proposal](docs/PROPOSAL.md) ·
 ## Evaluator test account
 
 A dedicated instructor demo member exists on the live system: roll
-number **FF0025** (pending, no payment recorded; portal, AI Coach and AI
+number **FF0025** password **12345678** (pending, no payment recorded; portal, AI Coach and AI
 Form Check all usable). The temporary password is supplied to the
 instructor in the submitted copy only and is not published in this
 repository; first login forces a password change. No test admin login is
