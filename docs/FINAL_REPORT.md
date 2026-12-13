@@ -1,0 +1,482 @@
+# Final Report — FORGE FITNESS: AI-Powered Gym Management & Coaching System
+
+**Student:** Hamza — [TO COMPLETE: student ID, class/section, group members if any]
+**Live application:** https://forge-fitness-omega-one.vercel.app
+**Repository:** https://github.com/HamzaKhurram53/forge-fitness
+**Date:** 13 December 2026
+
+> Evidence note: this report describes a system built and running for a real
+> gym in DHA Phase 3, Lahore. Only results actually observed are reported as
+> results. Items marked **[TO COMPLETE]** or **[TO RUN]** are genuine work
+> still to be done by Hamza (interviews, user testing, AI evaluation,
+> screenshots, instructor test account); nothing in those sections has been
+> invented.
+
+## Table of contents
+
+1. Introduction
+2. Literature review / existing solutions
+3. Requirements
+4. System design
+5. Implementation
+6. Testing
+7. Results, discussion and limitations
+8. Conclusion and future work
+Appendix A: AI-tool usage declaration · Appendix B: Links and test account
+
+---
+
+## 1. Introduction
+
+### 1.1 Problem statement
+
+Small independent gyms in Pakistan typically run on a paper register, a
+WhatsApp number and the owner's memory. At FORGE FITNESS (DHA Phase 3,
+Lahore; open 10 AM – 11 PM) this caused concrete problems:
+
+- **Fees and expiry tracked manually.** Plans cost PKR 7,000/month,
+  20,000/3 months, 40,000/6 months, 84,000/year, admission PKR 3,000 and
+  personal training PKR 15,000. Missing a renewal date means lost revenue;
+  members also forget their own expiry date.
+- **Attendance not recorded systematically**, so neither owner nor member
+  could see consistency or streaks — and a member who stops coming, the
+  earliest warning sign of non-renewal, went unnoticed.
+- **Generic training advice.** A personal trainer costs PKR 15,000 extra;
+  members without one train without a structured plan, eat without targets,
+  and get no form feedback.
+- **No early-warning system** for churn, and the daily/monthly money picture
+  (collections vs rent, salaries, electricity) required manual calculation.
+
+These decisions happen daily/weekly for every member; expiry and
+profit/loss are monthly. The cost of the problem is lost renewals, owner
+time, and members quitting because they see no progress or guidance.
+
+**Interview evidence:** [TO COMPLETE: interview at least 5 real users —
+gym members and/or the owner — using the guide's Stage 1 questions (last
+time the problem happened, frequency, cost, what they tried, what a tool
+must do). Record 2–3 short genuine quotes here with permission. Do not
+fabricate.]
+
+### 1.2 Aim and objectives
+
+Build and deploy a full-stack web application that (a) runs the whole gym —
+joining, payments, QR attendance, reminders, reports — and (b) uses AI as
+its core differentiator: every member gets a personal workout + nutrition
+plan and photo-based form feedback, and the owner gets an AI churn-risk
+analysis with drafted follow-up messages. The system must work on a phone,
+cost nothing to run (free tiers), and fit local reality: cash / bank /
+Easypaisa / JazzCash / card payments, PKR pricing, Pakistani food.
+
+### 1.3 Target users
+
+**Primary — gym member:** a 20–35-year-old student or young professional in
+DHA Lahore, smartphone-first, comfortable with WhatsApp and Easypaisa/
+JazzCash. Goals: know my plan/expiry, check in quickly, follow a plan that
+fits local food and budget, see my streak/badges, be reminded before expiry.
+
+**Secondary — gym owner/admin:** runs reception and training; needs one
+dashboard for members, payments, attendance, expenses, profit/loss,
+announcements and retention follow-ups, plus an automatic daily report.
+One admin login is used currently; a restricted reception role exists in
+the architecture for later.
+
+### 1.4 Scope
+
+In scope and live: public website + join form; admin and member
+authentication; member/payment management with automatic expiry; permanent
+QR attendance; member portal; badges/leaderboard; exercise library +
+nutrition calculator; announcements; expenses and profit/loss; expiry
+reminder and report emails; three AI features (Chapter 5). Out of scope:
+native mobile app, live online payment collection (needs merchant KYC),
+biometric attendance, multi-branch support, storing form-check photos.
+
+## 2. Literature review / existing solutions
+
+| Alternative | What it offers | Gap for this user |
+|---|---|---|
+| Manual register + WhatsApp (status quo) | Familiar, free | No automatic reminders, no attendance history/streaks, no profit/loss, no personal plans; owner memory is the database |
+| Generic gym-management SaaS | Member/payment CRUD, sometimes apps | Paid subscriptions priced for chains, card-payment assumptions, no cash/Easypaisa/JazzCash-first workflow, no AI coaching/form/retention built on the gym's own attendance data |
+| Asking ChatGPT / a general chatbot | Instant generic workout/diet text | Knows nothing about the member's plan, attendance streak or previous plan; no stored history or feedback; foreign-food meal plans; cannot check the member in, remind before expiry, or warn the owner about churn |
+| Fitness / workout-tracker apps | Exercise libraries, logging | Separate from membership/fees/attendance; another account to maintain; owner sees nothing |
+
+**The gap this project fills:** one system where operational data
+(membership, payments, QR attendance) *feeds* the AI — plans adapt to
+attendance and previous plans, form checks are saved per member, retention
+risk is computed from real check-in behaviour — with local payments, local
+food and PKR pricing. This is also why the project passes the guide's two
+tests: remove the AI and the personal guidance + churn warning (the
+differentiator) disappears; and unlike a chatbot, the AI works from stored
+gym data with history, feedback and workflow integration.
+
+## 3. Requirements
+
+### 3.1 Functional requirements (MoSCoW)
+
+**Must have (built, live):** public site + join form; admin + member
+authentication (roll-number portal login, forced first password change);
+member/payment CRUD with automatic expiry; QR attendance; member portal
+(plan, countdown, payments, streak, badges); AI Coach; AI Form Check;
+AI Retention; expiry reminder emails; daily report email; responsive
+mobile-first UI.
+
+**Should have (built, live):** badges + public leaderboard + Member of the
+Month; exercise library (58 exercises, animated demos) + nutrition
+calculator; announcements; expenses + monthly profit/loss; CSV export;
+WhatsApp renewal links; AI feedback buttons and history.
+
+**Could have:** Google Sheets mirror (code exists, not connected);
+reception staff logins (architecture/RLS ready); member weight tracker;
+online payment gateway (documented HTTP 501 extension point only).
+
+**Won't have (now):** native app; live online payment collection;
+biometrics; multi-branch; storing form-check photos.
+
+### 3.2 Main user flow
+
+1. Visitor sees plans, exercises, nutrition calculator and leaderboard on
+   the public site and submits the join form (optional PT add-on).
+2. System creates a **pending** member with a roll number (e.g. FF0001),
+   auto-creates a portal login and emails the temporary password.
+3. Member pays at reception; admin records the payment — status flips to
+   active and expiry is set/extended from max(today, current expiry).
+4. Member signs in by roll number, changes the temporary password, sees
+   plan, expiry countdown, payments, streak, badges, announcements.
+5. Each visit the member scans the permanent entrance QR to check in;
+   streaks, badges and leaderboard update.
+6. Member uses **AI Coach** for a personal plan and **AI Form Check** for
+   photo form feedback (photo analysed, never stored).
+7. Owner manages the gym in admin, runs **AI Retention** for at-risk
+   members with drafted WhatsApp messages; the system emails members
+   2 days before expiry and sends the owner a daily report (monthly
+   profit/loss on the 1st).
+
+### 3.3 Non-functional requirements
+
+Responsive at 360px and on laptop; server-side validation of every input
+(zod); authentication with hashed passwords (Supabase Auth) and per-user
+data isolation (server guards + Row Level Security); secrets only in
+server environment variables; per-user daily AI usage limits; loading /
+empty / error states in the UI; graceful degradation if an external
+service (AI, email) is unavailable; zero running cost on free tiers.
+
+### 3.4 User stories
+
+Eight user stories with acceptance criteria (join online, portal login, QR
+attendance, AI Coach, AI Form Check, AI Retention, reminders/reports,
+record payment) are specified in `docs/DESIGN.md` in the repository.
+
+## 4. System design
+
+### 4.1 Architecture
+
+Next.js 16 (App Router) full-stack application on Vercel (functions in
+Singapore, `sin1`, near the database), Supabase Postgres + Auth + RLS
+(Singapore), Groq AI API, Gmail SMTP for email, Vercel Cron for daily jobs.
+The browser never calls the AI provider or the service-role database
+client directly; all business logic, AI calls and secret keys stay
+server-side. Pages are server components, mutations are server actions,
+and a few route handlers serve public/cron needs (`/api/join`,
+`/api/leaderboard`, `/api/cron/daily`, CSV export). Every protected entry
+checks authentication server-side (`requireMember()` / `requireStaff()` /
+cron secret). [TO COMPLETE: insert architecture diagram screenshot/export
+from docs/DESIGN.md Mermaid diagram.]
+
+### 4.2 Database schema
+
+Fourteen tables, created by versioned SQL migrations in
+`supabase/migrations/` (000001 initial … 000008 AI features): `profiles`
+(staff roles), `plans`, `settings`, `members` (roll number, status, dates,
+admission/PT flags), `payments`, `expenses`, `announcements`,
+`attendance` (unique member+date), `reminder_logs`, `report_logs`,
+`integration_logs`, and the AI tables `ai_plans`, `ai_form_checks`,
+`ai_retention_runs` (inputs/results as JSONB, model name, feedback).
+RLS: anonymous users read active plans only; members select only their own
+rows plus active announcements; reception (future) has limited
+member/payment access; admin has full access; the service role is
+server-only.
+
+### 4.3 Key design decisions
+
+- **Roll-number login:** members sign in with FF0001 + password; the server
+  maps the roll number to the linked Supabase Auth account, so members
+  never need to remember which email they used. Temporary password
+  `12345678` must be changed on first login.
+- **Calculated states:** stored status is pending/active/cancelled;
+  "expiring" (≤7 days) and "expired" are calculated from the expiry date,
+  so they can never go stale.
+- **Permanent QR:** entrance token is an HMAC of the server secret —
+  print once. Trade-off (stated honestly): a photographed code could be
+  used from home; the owner chose lifetime convenience; rotating the
+  secret invalidates the printed code. Check-in is once per day, active
+  members only.
+- **Manual payments:** cash/bank/Easypaisa/JazzCash/card are recorded by
+  the admin after receipt; the system never claims to detect payments
+  automatically. A documented webhook extension point exists for a future
+  Safepay/PayFast merchant integration.
+- **AI privacy:** member phone, email and roll number are never sent to
+  the AI provider; form-check photos are analysed in memory and discarded;
+  retention WhatsApp messages are drafts the owner sends manually.
+
+## 5. Implementation
+
+### 5.1 Technology stack
+
+| Layer | Choice |
+|---|---|
+| Frontend | Next.js 16 (App Router) + React 19, custom CSS (HUD theme for admin/portal), Three.js via CDN for the homepage 3D journey |
+| Backend | Next.js server actions + route handlers (Node.js) |
+| Database | Supabase Postgres (Singapore) with Row Level Security; SQL migrations in repo |
+| Auth | Supabase Auth (admin email/password; member roll-number login; forced temp-password change) |
+| AI | Groq API — `openai/gpt-oss-120b` (text), `qwen/qwen3.8-27b` (vision), free tier, REST via fetch, no SDK |
+| Email | Gmail SMTP (nodemailer) from the gym Gmail account with an app password |
+| Hosting | Vercel Hobby (free subdomain, Singapore functions), Vercel Cron |
+| Validation | zod on every form, API input and AI output |
+
+### 5.2 The AI pipeline (all three features)
+
+One engineered pipeline, as required by the guide: **(1) input →
+(2) validate** (auth, zod schema, file type/size, per-user daily limit) →
+**(3) prepare** with stored context (attendance history, previous plan,
+computed signals) → **(4) model call** (JSON mode, temperature 0.4, 45s
+timeout) → **(5) verify** output against a zod schema, one stricter retry
+on invalid JSON → **(6) store** result + model + timestamp →
+**(7) present** as designed UI with feedback buttons; feedback is stored
+and forms a quality loop. All provider code is isolated in
+`src/lib/ai.ts`; versioned prompts live in `src/lib/prompts.ts`; schemas,
+limits and signal computation in `src/lib/ai-features.ts`. Failure
+handling: missing key → friendly "being set up" message; timeout /
+rate-limit / provider error → friendly retry message with no internals
+leaked; invalid output after retry → friendly error, nothing bogus stored.
+
+**Provider note (honest engineering record):** the AI features were first
+built on the Google Gemini API. Gemini 2.5 Flash was retired on
+1 December 2026 (404 for new keys), and Google then blocked free-tier keys
+for the gym account (401/403, key generation failing). Because all
+provider code sits in one file, the provider was switched to Groq
+(`openai/gpt-oss-120b` text, `qwen/qwen3.8-27b` vision — Groq's Llama
+models had been retired on the free tier) with no changes to prompts,
+schemas, UI or database. This is the practical benefit of the Stage 6
+design rule.
+
+### 5.3 AI Coach — `/portal/coach`
+
+Member enters goal (lose fat / build muscle / strength / general),
+experience, days/week (2–6), session length, equipment, limitations,
+weight/height/age/sex and diet preference. Context added server-side:
+membership plan, PT flag, attendance streak and visits this month, and the
+previous plan summary — so a returning member's new plan builds on the old
+one. Output (zod-verified JSON): summary, weekly schedule (day, focus,
+exercises with sets/reps/rest/notes), nutrition (calories, protein/carbs/
+fats, water, budget-aware Pakistani meal ideas — roti, daal, chicken, eggs,
+dahi), progression tips and safety notes, with a not-medical-advice
+disclaimer. Plans are saved to `ai_plans` with history and
+"fits me / not quite" feedback. Limit: 5 plans/day/member.
+
+### 5.4 AI Form Check — `/portal/form-check`
+
+Member selects an exercise and uploads a photo (compressed in the browser
+to ≤1280px JPEG; server validates mime type jpeg/png/webp and ~4MB cap).
+The vision model assesses only what is visible and returns zod-verified
+JSON: exercise detected, overall score 1–10, what's good, corrections
+(issue, fix, coaching cue), safety warnings, confidence and disclaimer.
+Unclear or no-person photos return low confidence with retake advice
+instead of invented analysis. Results are saved to `ai_form_checks` with
+"accurate / not accurate" feedback; **the photo is never stored**.
+Limit: 10 checks/day/member.
+
+### 5.5 AI Retention — `/admin/retention`
+
+Admin-only. The server first computes behavioural signals per
+active/pending member — days since check-in, visits in the last 30 days vs
+the previous 30, current streak, days to expiry, status, plan, PT flag —
+then the AI classifies churn risk and drafts a follow-up. Output:
+summary plus at-risk list (risk level, reasons, suggested action, drafted
+WhatsApp message). Member IDs in the AI output are validated against the
+real member list and names/phone numbers are taken from the database,
+never from the AI; wa.me links are built server-side. Runs are saved to
+`ai_retention_runs`, the last run is shown, limit 10 runs/day, and the UI
+states clearly that this is a suggestion — the owner decides and sends
+messages manually.
+
+### 5.6 AI depth
+
+Level 3 (Engineered): history-aware structured generation, vision +
+structured coaching output, server-computed signals + AI judgement +
+message drafting, schema verification with retry, stored results and a
+feedback loop. Not Level 4 — no custom-trained model; stated honestly.
+
+### 5.7 Other implementation highlights
+
+Cinematic scroll-driven 3D homepage with fixed header and mobile menu;
+exercise library (58 exercises, animated SVG demos, muscle/equipment
+filters) and a Mifflin-St Jeor nutrition calculator; 13 computed badges,
+public leaderboard (first name + last initial only) and Member of the
+Month; announcements; expenses and monthly profit/loss with charts; CSV
+exports; expiry reminders exactly 2 days before expiry (once per member,
+logged) and daily/monthly owner reports via cron at 21:00 PKT; homepage
+statically generated with hourly revalidation and functions co-located
+with the database for speed.
+
+[TO COMPLETE: insert screenshots — homepage, join form, portal dashboard,
+AI Coach result, AI Form Check result, admin dashboard, AI Retention
+result.]
+
+## 6. Testing
+
+Honesty rule: a test is marked Pass only where there is real evidence from
+development/live verification. The full 32-case table, API test plan and
+AI evaluation design are in `docs/TEST_CASES.md`; cases not yet executed
+remain **[TO RUN]** there and below.
+
+### 6.1 Verified during development (live URL)
+
+Public homepage loads with correct prices/timings/join form; join creates
+a pending member with correct total due (PKR 10,000 Monthly + admission;
+25,000 with PT add-on) and welcome email (throwaway members, deleted
+after); admin login works after the gym-email migration; member first
+login forces password change and the roll number is not shown inside the
+portal; roll-number login formats (FF0001 / FF-0001 / case / spaces)
+accepted; recording a payment flips pending → active with correct expiry;
+QR check-in marks attendance once per day with streak/visits; leaderboard
+exposes first name + last initial only; AI pages redirect to login when
+signed out; first automatic 21:00 PKT cron run verified (daily report
+sent); mobile navigation confirmed by the owner on his phone; nutrition
+calculator worked example verified (80kg/175cm/25y moderate maintain →
+2,749 kcal, 144g protein).
+
+### 6.2 AI feature verification — 13 December 2026 (live, Groq)
+
+All three AI features were tested end-to-end on the live application on
+13 December 2026, using a throwaway member for the member features
+(deleted afterwards; no real member data was altered):
+
+| Feature | Test input | Observed result | Status |
+|---|---|---|---|
+| AI Coach | Build muscle, beginner, 4 days/week, full gym, 75kg, 175cm, 25, male, no restriction | Structured 4-day Upper/Lower plan generated; nutrition 2,800 kcal/day, 150g protein, 340g carbs, 85g fats, 3L water; saved to history; "fits me" feedback stored and shown after reload | Pass |
+| AI Form Check | Squat, clear barbell back-squat photo | Score 9/10, high confidence, exercise correctly detected; strengths listed (depth, neutral spine, knee tracking); correction "heels lifting slightly — drive through mid-foot/heels", cue "Press the floor away"; safety warning included; saved to history; "accurate" feedback stored | Pass |
+| AI Retention | Run analysis on the gym's 8 active/pending members | Analysis completed; 8 members flagged with summary ("most new members have not yet checked in…"), 3 high risk (no check-in since joining), 5 low risk (one visit in 30 days); WhatsApp draft links present for all flagged members; run saved and shown as "Last saved analysis" after reload | Pass |
+
+Earlier the same day, the same Coach/Form Check test had passed on the
+original Gemini model before Google blocked the keys (plan: 2,600 kcal,
+150g protein; form check 8/10) — evidence that the pipeline, not one
+provider, carries the feature.
+
+### 6.3 Still to run
+
+[TO RUN: remaining functional cases in docs/TEST_CASES.md — join
+validation and rate limit, invalid admin login, portal data isolation
+(member A vs B), early/late renewal, duplicate-payment guard, expired
+check-in, invalid QR token, AI invalid input, AI daily limits, invalid
+file upload, unclear photo, expiry-reminder case, full responsive pass —
+plus API endpoint tests with recorded request/response evidence.]
+
+### 6.4 AI evaluation set
+
+Designed in `docs/TEST_CASES.md`: 20 AI Coach input profiles scored with a
+1–5 rubric (schedule fit, appropriateness, nutrition plausibility,
+Pakistani/budget meals, safety notes); 10 AI Form Check photo types with
+expected outcomes (including blurry/no-person/wrong-exercise cases that
+must return low confidence); 10 AI Retention member scenarios with
+expected risk levels. [TO COMPLETE: run the evaluation set on the live
+app and record average scores, pass rates, worst failures, and any prompt
+changes made afterwards. Do not invent numbers.]
+
+### 6.5 User testing and device testing
+
+[TO COMPLETE — must be genuine: at least 5 real target users (gym members)
+use the live app while Hamza observes; record per user the task, where
+they got confused, time taken, and changes made afterwards; consent before
+quoting anyone.] [TO COMPLETE: device/browser testing — phone + laptop,
+Chrome + one other browser, slow-network check, screenshots; Lighthouse
+scores.]
+
+## 7. Results, discussion and limitations
+
+### 7.1 Results
+
+The system is live and in real use at FORGE FITNESS:
+https://forge-fitness-omega-one.vercel.app, with source at
+https://github.com/HamzaKhurram53/forge-fitness. Members join online, pay
+locally, check in by QR, and use the portal; the owner runs members,
+payments, attendance, expenses and reports from one admin; reminders and
+reports are emailed automatically. All three AI features work live on the
+free Groq tier (Chapter 6.2): personalised plans that use attendance
+history, photo form feedback with scores and cues, and churn-risk
+analysis over real check-in behaviour with ready-to-send WhatsApp drafts.
+Idea Quality Test self-score: 15/16, rising to 16/16 once the genuine
+interviews in Chapter 1 are completed.
+
+### 7.2 Discussion
+
+The most instructive engineering events were provider failures, not code
+failures: a retired Gemini model (404), Google blocking free-tier keys
+(401/403), and Groq retiring its free-tier Llama models (404). Each was
+diagnosed from server logs and fixed by changing a model name or one
+provider file — validating the design decisions to isolate provider code,
+verify AI output with schemas, degrade gracefully with friendly errors,
+and cap usage per user. The remove-the-AI test also holds in practice:
+without AI the app is a competent gym register; with AI it gives every
+member guidance that otherwise costs PKR 15,000 for personal training,
+and gives the owner churn warnings no register can produce.
+
+### 7.3 Limitations (stated honestly)
+
+- No live online payment collection — payments are recorded manually;
+  a gateway needs merchant KYC (extension point documented, HTTP 501).
+- Google Sheets mirror is coded but not connected; Supabase is the
+  source of truth.
+- Permanent QR trade-off: a photographed code could be used from home.
+- Shared/wrong member emails can block portal-login auto-creation;
+  admin reset/resend is the workaround (resend resets the password).
+- No member profile/settings editing yet; no self-service password reset.
+- AI quality is measured so far by end-to-end passes and in-app feedback,
+  not yet by the full evaluation set (Chapter 6.4); AI advice is general
+  guidance with disclaimers, not medical advice, and form check sees one
+  photo, not movement.
+- Free-tier constraints: Vercel Hobby cron fires within the scheduled
+  hour; Supabase free project may pause after inactivity; Groq free-tier
+  rate limits are mitigated by per-user daily caps.
+- One admin login currently; reception role is architected but unused.
+- Personal training is a joining add-on; whether it recurs monthly is an
+  open business question, and renewals currently exclude it.
+
+## 8. Conclusion and future work
+
+FORGE FITNESS meets the project brief: a real daily-life problem, AI as
+the core (Level 3 engineered pipeline, three features), full-stack
+Node.js/Next.js with a persistent database, authentication with per-user
+isolation, live on Vercel and usable on phone and laptop, source on
+GitHub with documentation. It is not a demo — it operates a real gym.
+
+Future work, in priority order: complete the genuine evidence base
+(interviews, user testing, AI evaluation) and act on findings; connect
+the Google Sheets mirror; reception staff logins; member weight/progress
+tracker feeding AI Coach adaptation from feedback trends; online payments
+via Safepay/PayFast once merchant accounts exist; member profile editing
+and self-service password reset; Urdu UI option; rotating QR option for
+stricter attendance; and, if usage grows, a paid AI tier or second
+provider behind the same `src/lib/ai.ts` interface.
+
+## Appendix A: AI-tool usage declaration
+
+[TO COMPLETE — Hamza to confirm wording: An AI coding assistant was used
+during development as a learning and productivity aid — to help write,
+debug, test and deploy code under Hamza's direction, and to draft
+documentation from the real codebase. Requirements, business decisions,
+testing on real devices, user interviews and operation of the live gym
+are Hamza's. Hamza can explain and modify the submitted code. User
+interviews, quotes and test results in this report are genuine and marked
+[TO COMPLETE] / [TO RUN] until done.]
+
+## Appendix B: Links and test account
+
+- Live application: https://forge-fitness-omega-one.vercel.app
+- Repository: https://github.com/HamzaKhurram53/forge-fitness
+- Documentation in repo: `docs/PROPOSAL.md`, `docs/DESIGN.md`,
+  `docs/TEST_CASES.md`, `docs/VIVA_PREP.md`, this report.
+- [TO COMPLETE: instructor test account — create a dedicated test member
+  (and, if required, a test admin/reception login) with sample data, and
+  put the roll number/email + password here only in the submitted copy.
+  Do not publish real member or admin credentials.]
+- [TO COMPLETE: demo video link (3–5 minutes, recorded by Hamza on the
+  live URL) and presentation slides.]
