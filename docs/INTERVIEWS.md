@@ -103,6 +103,48 @@ Intimidation and boredom. Walking into the free-weights section when it’s crow
 5. If an app gave personal workout+diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
 Yes, I’d definitely download it! The form check feature alone would give me so much more confidence to use the free weights without feeling like people are watching me mess up.
 
+
 ## Themes across interviews
-[TO COMPLETE after interviews 2–5: common problems, quotes, how each
-theme maps to a feature.]
+1. Membership Tracking & Missed Renewals
+Common Problem: Gyms rely on manual registers or paper receipts, leaving members to track expiry dates themselves. Missing a renewal creates awkwardness at reception, causes members to lose early-bird discounts, or triggers accidental multi-week breaks ("I'll renew next Monday").
+
+Key Quotes:
+
+"I usually find out it’s expired when the guy at the counter stops me on my way in... super awkward when you’re already in your gym clothes." — Bilal (24)
+
+"Once it expires, I tell myself I’ll renew 'next Monday,' and then I end up taking a whole month off." — Zainab (27)
+
+Feature Mapping → Automated Expiry Reminders & One-Tap Renewal Alerts: Push/WhatsApp notifications 5–7 days before expiry with an easy renewal option prevent unintended drop-offs and front-desk friction.
+
+2. Unstructured Workouts & Diet Confusion
+Common Problem: Most beginners and casual lifters cannot afford personal trainers and rely on scattered Instagram/TikTok reels or guesswork. Even intermediate lifters struggle to adapt diets to busy schedules or local food options and juggle multiple apps.
+
+Key Quotes:
+
+"I just try to eat more chicken and eggs and cut down on chai and parathas, though I have no idea how much protein I actually need." — Bilal (24)
+
+"Right now, I’m juggling three different apps for workouts, calories, and reminders, so having it all in one clean interface would be great." — Ayesha (31)
+
+Feature Mapping → Personalized Workout & Local Diet Generator: Tailored workout splits (including 30-minute express options for busy days) paired with macro/meal plans built around everyday local foods in a single app.
+
+3. Form Anxiety & Fear of Injury
+Common Problem: Newer and on-and-off members feel self-conscious asking trainers or strangers for help on the gym floor. As a result, they either skip compound exercises (squats, deadlifts, RDLs), risk lower-back pain, or awkwardly prop up their phones to self-diagnose.
+
+Key Quotes:
+
+"Sometimes I just skip the exercise altogether because I’m scared of hurting my back." — Bilal (24)
+
+"I usually just look up 'why does my lower back hurt during RDLs' on Google when I get home, because I’m too shy to ask anyone at the gym." — Zainab (27)
+
+Feature Mapping → AI Photo/Video Form Checker: Private, instant posture feedback from a quick photo or clip gives users the confidence to use free weights safely without needing a paid trainer.
+
+4. Gym Drop-Off & Retention Barriers
+Common Problem: Members quit due to lack of visible early progress, gym-floor intimidation, routine boredom, or falling off track after missing a single busy week. (Note: Veteran lifters with 8+ years of experience do not need app guidance, confirming our core target audience is beginners to intermediate members aged 18–35.)
+
+Key Quotes:
+
+"Work gets busy, you miss one week, feel guilty, and suddenly two months have passed." — Ayesha (31)
+
+"Walking into the free-weights section when it’s crowded feels intimidating... walking in knowing exactly what to do would bring me back faster." — Zainab (27)
+
+Feature Mapping → Guided Daily Checklists, Progress Tracking & Re-Engagement Nudges: Walking in with a clear, step-by-step daily plan removes gym anxiety, while gentle "restart" plans help members bounce back after missed weeks.
