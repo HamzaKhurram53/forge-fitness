@@ -9,7 +9,7 @@
 > gym in DHA Phase 3, Lahore. Only results actually observed are reported as
 > results. Items marked **[TO COMPLETE]** or **[TO RUN]** are genuine work
 > still to be done by Hamza (genuine member interviews, user testing,
-> after-tuning AI retest, demo video, problem diary); nothing in those
+> demo video, problem diary); nothing in those
 > sections has been invented. Screenshots (18 figures in the DOCX/PDF),
 > the instructor test account (FF0025), the AI evaluation (27 inputs) and
 > the API/functional test pass of 13 Dec 2026 are complete and recorded.
@@ -526,8 +526,27 @@ bodyweight/goal/training volume, exclusion of high-impact/loaded movements
 for a stated injured joint, strict equipment-only programming, no invented
 supplements, budget-only foods when budget is stated, beginner movement
 exclusions, and recovery spacing between heavy squat/deadlift days.
-**The after-tuning retest of the same 20 profiles is still pending; no
-improvement is claimed until it is run and rescored.**
+**After-tuning retest (targeted, 13 December 2026).** Three profiles
+aimed at the worst v1 failure patterns were re-run live against prompt v2
+through a throwaway member (FF0034, deleted afterwards; member count back
+to 12). This was a targeted check, not a re-run of all 20 profiles.
+(1) Vegetarian / beginner / dumbbells only / knee injury: **pass** — no
+eggs or meat, knee-friendly selection, dumbbell-only programming (minor
+bench assumption), 2,100 kcal / 135 g protein; the eggs-in-vegetarian
+failure did not recur. (2) Eggetarian stated in notes / intermediate /
+full gym / shoulder injury: **pass** — eggs included as requested, no
+meat, shoulder-conscious with no overhead press, 2,800 kcal / 135 g
+protein (protein identical to Plan 1 despite a different profile, noted
+as a plausibility question). (3) Low budget / beginner / bodyweight /
+back pain: **partial fail** — chicken breast, 150 g paneer, brown rice
+and basmati prescribed on the same day, so budget compliance remains
+weak; back-conscious overall except a Superman extension flagged as
+questionable for back pain; 2,500 kcal / 150 g protein. Conclusion: diet,
+injury and equipment compliance improved versus v1 on the patterns
+retested, while low-budget compliance is still weak. The retest also
+exposed two form option gaps — no Eggetarian diet option and no Maintain
+goal option — recorded as a UI improvement item. Full table in
+`docs/TEST_CASES.md` Section 3.1.
 
 **AI Form Check evaluation (5 inputs, evening of 13 December 2026).**
 The same clear barbell back-squat photo was submitted five times through a
@@ -559,10 +578,10 @@ owner-decides design (suggestions and WhatsApp drafts only, never
 auto-sent) is the safeguard.
 
 **Evaluation total:** 20 Coach profiles + 5 Form Check inputs + 2
-Retention live runs = **27 inputs**, within the guide's 20–50 requirement.
-[TO COMPLETE: after-tuning Coach retest of the same 20 profiles;
-additional Form Check photo types and Retention scenario fixtures if time
-allows.]
+Retention live runs = **27 inputs**, within the guide's 20–50 requirement,
+plus 3 targeted after-tuning Coach retest plans.
+[TO COMPLETE: additional Form Check photo types and Retention scenario
+fixtures if time allows.]
 
 ### 6.5 User testing and device testing
 
@@ -620,9 +639,11 @@ and gives the owner churn warnings no register can produce.
   admin reset/resend is the workaround (resend resets the password).
 - Member profile/settings editing exists (name/phone, own row only);
   no self-service password reset yet (admin resend is the workaround).
-- AI quality is measured by the 27-input evaluation set (Chapter 6.4)
-  with honest failure patterns; the after-tuning retest is still pending,
-  so no improvement from prompt v2 is claimed yet. AI advice is general
+- AI quality is measured by the 27-input evaluation set plus the
+  3-plan targeted after-tuning retest (Chapter 6.4): diet, injury and
+  equipment compliance improved on the patterns retested, but low-budget
+  compliance remains weak and the full 20 profiles were not re-run.
+  AI advice is general
   guidance with disclaimers, not medical advice, and form check sees one
   photo, not movement.
 - Free-tier constraints: Vercel Hobby cron fires within the scheduled
@@ -658,8 +679,8 @@ real test runs. Requirements, business decisions, pricing, testing on
 real devices, and operation of the live gym are Hamza's. Test results
 reported here were actually run and are recorded with dates in
 `docs/TEST_CASES.md`; work that has not been done (genuine member
-interviews, user testing, demo video, problem diary, after-tuning AI
-retest) is marked [TO COMPLETE] / [TO RUN] and no results are claimed
+interviews, user testing, demo video, problem diary) is marked
+[TO COMPLETE] / [TO RUN] and no results are claimed
 for it. Hamza can explain and modify the submitted code.
 
 ## Appendix B: Links and test account

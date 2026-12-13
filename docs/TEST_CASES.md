@@ -154,8 +154,26 @@ rule, no invented supplements or nonsense food terms, budget foods only
 when budget is stated, beginner exclusions (no barbell deadlift, KB swings
 or burpees in week 1), and recovery spacing for heavy squat/deadlift days.
 
-**After-tuning retest: PENDING.** No improvement is claimed until the same
-20 profiles are re-run against prompt v2 and rescored with this rubric.
+**After-tuning retest: DONE (targeted, 13 December 2026).** Three
+profiles aimed at the worst v1 failure patterns were re-run live against
+prompt v2 through throwaway member FF0034 (deleted afterwards; member
+count back to 12). This was a targeted check, not a re-run of all 20
+original profiles, so improvement is claimed only for the patterns
+actually retested:
+
+| # | Profile | Result | Observed |
+|---|---|---|---|
+| 1 | Vegetarian, beginner, dumbbells only, knee injury | **Pass** | No eggs or meat; knee-friendly exercise selection; dumbbell-only programming (minor assumption of a bench); 2,100 kcal / 135 g protein. The v1 eggs-in-vegetarian failure did not recur |
+| 2 | Eggetarian (stated in notes — no Eggetarian option in the form), intermediate, full gym, shoulder injury | **Pass** | Eggs included as requested, no meat; shoulder-conscious programming with no overhead press; 2,800 kcal / 135 g protein (protein identical to Plan 1 despite different profile — noted as a plausibility question) |
+| 3 | Low budget, beginner, bodyweight, back pain | **Partial fail** | Budget rule still weak: chicken breast, 150 g paneer, brown rice and basmati prescribed on the same day; back-conscious overall except a Superman extension, flagged as questionable for back pain; 2,500 kcal / 150 g protein |
+
+**Retest conclusion:** diet, injury and equipment compliance improved
+versus v1 on the patterns retested (eggs-in-vegetarian fixed,
+injured-joint loading avoided, equipment respected), while low-budget
+compliance remains weak. **Form option gaps found:** the Coach form has
+no Eggetarian diet option and no Maintain goal option, so both had to be
+worked around (notes field / nearest goal) — recorded as a UI improvement
+item.
 
 ### 3.2 AI Form Check — 5 inputs (RUN 13 December 2026, evening)
 
@@ -203,8 +221,9 @@ explanation beyond the observed data is claimed; the owner-decides design
 
 **Evaluation total:** 20 AI Coach profiles + 5 AI Form Check inputs +
 2 AI Retention live runs = **27 evaluation inputs**, within the guide's
-20–50 requirement. Remaining: after-tuning Coach retest (Section 3.1),
-additional Form Check photo types, and the Retention scenario fixtures.
+20–50 requirement, plus the 3 targeted after-tuning Coach retest plans
+(Section 3.1). Remaining: additional Form Check photo types and the
+Retention scenario fixtures.
 
 ## 4. User testing
 
