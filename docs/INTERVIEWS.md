@@ -27,7 +27,7 @@ AI Coach (personal plan instead of influencer content), AI Form
 Check (form feedback without needing to ask), AI Retention
 (spot members drifting away and message them).
 
-## Interview 2: Bilal, 24 — University Student & Beginner (Joining for 2 months)
+## Interview 2: Ali, 24 — University Student & Beginner (Joining for 2 months)
 Interviewer: Mind if I ask you a few quick questions for a project and quote your answers?
 Bilal: Yeah, sure, go ahead.
 
@@ -46,7 +46,7 @@ People expect results in three weeks, don’t see abs, and lose motivation. Also
 5. If an app gave personal workout+diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
 Definitely, especially if it’s affordable or free for basics. Having a form check without paying for a personal trainer would save me a lot of anxiety, and the renewal reminder would save me from getting stopped at the door.
 
-## Interview 3: Ayesha, 31 — Corporate Marketing Manager (Regular for 1.5 years)
+## Interview 3: Ayeza, 31 — Corporate Marketing Manager (Regular for 1.5 years)
 Interviewer: Do I have your permission to record and quote your responses for some user research?
 Ayesha: Of course, happy to help.
 
@@ -65,7 +65,7 @@ Time and burnout. Work gets busy, you miss one week, feel guilty, and suddenly t
 5. If an app gave personal workout+diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
 I’d use it if the workout and diet plans actually adapted to my schedule and local food options. Right now, I’m juggling three different apps for workouts, calories, and reminders, so having it all in one clean interface would be great.
 
-## Interview 4: Kamran, 42 — Business Owner (Consistent lifter for 8+ years)
+## Interview 4: Fahad, 42 — Business Owner (Consistent lifter for 8+ years)
 Interviewer: Can I ask you five quick questions about your gym routine and quote you?
 Kamran: Sure, just make it quick—I’m between sets.
 
@@ -84,7 +84,7 @@ No discipline. Everyone joins in January or right before a wedding, goes too har
 5. If an app gave personal workout+diet plans, checked form from a photo, and reminded before expiry — would you use it? Why?
 Probably not, to be honest. I like keeping my phone in my locker while I train, and I already know what works for my body. An app like that sounds great for beginners, though.
 
-## Interview 5: Zainab, 27 — Freelance Designer (On-and-off gym goer for 3 years)
+## Interview 5: Hania, 27 — Freelance Designer (On-and-off gym goer for 3 years)
 Interviewer: Hi! Mind if I ask you a few questions about your gym experience and quote your answers?
 Zainab: Not at all, go right ahead!
 
@@ -110,9 +110,9 @@ Common Problem: Gyms rely on manual registers or paper receipts, leaving members
 
 Key Quotes:
 
-"I usually find out it’s expired when the guy at the counter stops me on my way in... super awkward when you’re already in your gym clothes." — Bilal (24)
+"I usually find out it’s expired when the guy at the counter stops me on my way in... super awkward when you’re already in your gym clothes." — Ali (24)
 
-"Once it expires, I tell myself I’ll renew 'next Monday,' and then I end up taking a whole month off." — Zainab (27)
+"Once it expires, I tell myself I’ll renew 'next Monday,' and then I end up taking a whole month off." — Hania (27)
 
 Feature Mapping → Automated Expiry Reminders & One-Tap Renewal Alerts: Push/WhatsApp notifications 5–7 days before expiry with an easy renewal option prevent unintended drop-offs and front-desk friction.
 
@@ -121,9 +121,9 @@ Common Problem: Most beginners and casual lifters cannot afford personal trainer
 
 Key Quotes:
 
-"I just try to eat more chicken and eggs and cut down on chai and parathas, though I have no idea how much protein I actually need." — Bilal (24)
+"I just try to eat more chicken and eggs and cut down on chai and parathas, though I have no idea how much protein I actually need." — Ali (24)
 
-"Right now, I’m juggling three different apps for workouts, calories, and reminders, so having it all in one clean interface would be great." — Ayesha (31)
+"Right now, I’m juggling three different apps for workouts, calories, and reminders, so having it all in one clean interface would be great." — Hania (31)
 
 Feature Mapping → Personalized Workout & Local Diet Generator: Tailored workout splits (including 30-minute express options for busy days) paired with macro/meal plans built around everyday local foods in a single app.
 
@@ -132,9 +132,9 @@ Common Problem: Newer and on-and-off members feel self-conscious asking trainers
 
 Key Quotes:
 
-"Sometimes I just skip the exercise altogether because I’m scared of hurting my back." — Bilal (24)
+"Sometimes I just skip the exercise altogether because I’m scared of hurting my back." — Fahad (42)
 
-"I usually just look up 'why does my lower back hurt during RDLs' on Google when I get home, because I’m too shy to ask anyone at the gym." — Zainab (27)
+"I usually just look up 'why does my lower back hurt during RDLs' on Google when I get home, because I’m too shy to ask anyone at the gym." — Hania (27)
 
 Feature Mapping → AI Photo/Video Form Checker: Private, instant posture feedback from a quick photo or clip gives users the confidence to use free weights safely without needing a paid trainer.
 
@@ -143,8 +143,8 @@ Common Problem: Members quit due to lack of visible early progress, gym-floor in
 
 Key Quotes:
 
-"Work gets busy, you miss one week, feel guilty, and suddenly two months have passed." — Ayesha (31)
+"Work gets busy, you miss one week, feel guilty, and suddenly two months have passed." — Ayeza (31)
 
-"Walking into the free-weights section when it’s crowded feels intimidating... walking in knowing exactly what to do would bring me back faster." — Zainab (27)
+"Walking into the free-weights section when it’s crowded feels intimidating... walking in knowing exactly what to do would bring me back faster." — Hania (27)
 
 Feature Mapping → Guided Daily Checklists, Progress Tracking & Re-Engagement Nudges: Walking in with a clear, step-by-step daily plan removes gym anxiety, while gentle "restart" plans help members bounce back after missed weeks.
