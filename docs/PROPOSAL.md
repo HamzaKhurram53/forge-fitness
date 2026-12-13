@@ -1,8 +1,8 @@
 # Project Proposal — FORGE FITNESS: AI-Powered Gym Management & Coaching System
 
-**Student:** Hamza [TO COMPLETE: student ID, class/section, group members if any]
+**Student:** Hamza Khurram — 70177844, BS-RAI (A)
 **Live application:** https://forge-fitness-omega-one.vercel.app
-**Repository:** [TO COMPLETE: GitHub repository URL]
+**Repository:** https://github.com/HamzaKhurram53/forge-fitness
 
 > Note on evidence: this proposal describes a system that is already built and
 > running for a real gym. Where the guide asks for user-interview evidence,

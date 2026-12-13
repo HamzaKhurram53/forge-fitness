@@ -1,6 +1,6 @@
 # Final Report — FORGE FITNESS: AI-Powered Gym Management & Coaching System
 
-**Student:** Hamza Khurram — [70177844 BS-RAI (A)]
+**Student:** Hamza Khurram — 70177844, BS-RAI (A)
 **Live application:** https://forge-fitness-omega-one.vercel.app
 **Repository:** https://github.com/HamzaKhurram53/forge-fitness
 **Date:** 13 December 2026
