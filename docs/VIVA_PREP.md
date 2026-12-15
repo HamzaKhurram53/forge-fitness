@@ -13,8 +13,8 @@ AI Coach: member submits form on `/portal/coach` → server action
 (`requireMember()`), zod-validates input (`CoachInput` in
 `src/lib/ai-features.ts`), checks daily limit (5/day, count in `ai_plans`),
 prepares context (plan, PT flag, attendance streak/visits, previous plan),
-calls `askModelForJSON(COACH_PROMPT, …)` in `src/lib/ai.ts` (Gemini REST,
-JSON mode), zod-verifies output (`CoachPlan` schema, one stricter retry),
+calls `askModelForJSON(COACH_PROMPT, …)` in `src/lib/ai.ts` (Groq REST,
+text model `openai/gpt-oss-120b`, JSON mode), zod-verifies output (`CoachPlan` schema, one stricter retry),
 saves inputs+plan+model to `ai_plans`, renders schedule/nutrition UI with
 feedback buttons.
 
@@ -44,13 +44,20 @@ another the same day. One failure found and fixed in prompt v2: eggs
 appeared in all 5 vegetarian plans, so the prompt now defines vegetarian
 as no eggs/meat/fish (eggs only if eggetarian is stated) — plus a protein
 cap, injury-joint exclusions, strict equipment-only and no invented
-foods. The after-tuning retest is still pending, so do not claim the fix
-is proven yet. In-app feedback buttons also store per-result quality.
+foods. A targeted after-tuning retest was run live on 13 Dec 2026
+(3 plans, throwaway member deleted after): vegetarian plan passed (no
+eggs/meat, knee-friendly, dumbbells only), eggetarian plan passed (eggs
+allowed via diet notes, no meat, shoulder-conscious), low-budget plan
+partially failed (chicken breast + 150 g paneer + brown rice/basmati in
+one day is not low budget). So claim the diet/injury/equipment fixes are
+supported by that targeted retest — not a re-run of all 20 profiles —
+and state honestly that low-budget adherence is still weak. In-app
+feedback buttons also store per-result quality.
 
 **Why this database / model / library?**
 Supabase Postgres: free tier, Auth + RLS built in, Singapore region near
 Lahore, SQL migrations versioned in repo. Groq `openai/gpt-oss-120b`: free
-tier, fast, JSON mode; vision via `qwen3.8-27b`. zod:
+tier, fast, JSON mode; vision via `qwen/qwen3.8-27b`. zod:
 one schema validates forms, API input and AI output. Next.js Path A per
 guide: one deployment on Vercel, server actions keep secrets server-side.
 
@@ -89,8 +96,9 @@ login (`src/lib/portal.ts`, `src/app/portal/actions.ts`).
 Stored status: pending/active/cancelled. Expiring (≤7 days) and expired are
 calculated from expiry date (`memberState`, `src/lib/dates.ts`). Recording a
 payment flips pending → active and extends expiry from
-`max(today, current expiry)`. Timezone Asia/Karachi throughout; cron
-schedule is UTC (16:00 UTC = 21:00 PKT) in `vercel.json`.
+`max(today, current expiry)`. Timezone logic is Asia/Karachi throughout
+(the admin dashboard label displays Asia/Lahore; same offset, display
+only); cron schedule is UTC (16:00 UTC = 21:00 PKT) in `vercel.json`.
 
 **How does the QR attendance work? Is it secure?**
 Permanent token = first 32 hex chars of HMAC-SHA256(`forge-checkin:permanent`,
@@ -106,15 +114,20 @@ admin after receipt — the system never fakes payment detection.
 `/api/webhooks/payment-gateway` is a documented HTTP 501 extension point for
 a future Safepay/PayFast merchant integration.
 
-**What data do you send to Google Gemini? Privacy?**
-Coach: goal inputs + attendance aggregates. Form check: exercise + photo
-(analysed, never stored). Retention: names + behavioural signals (no phone/
-email/roll). Prompts in `src/lib/prompts.ts`; provider code only in
-`src/lib/ai.ts`; key is server-only env `AI_API_KEY`, never `NEXT_PUBLIC_`.
+**What data do you send to Groq? Privacy?**
+Coach: goal/body inputs + attendance aggregates. Form check: exercise +
+photo (analysed by the vision model, then discarded — never stored on
+disk or in the database; only the structured result is saved).
+Retention: behavioural signals (attendance trend, expiry, plan) — member
+names/phones are matched back from the database server-side for the
+WhatsApp draft links. No phone number, email or roll number is sent to
+Groq for any feature. Prompts in `src/lib/prompts.ts`; provider code
+only in `src/lib/ai.ts`; key is server-only env `AI_API_KEY`, never
+`NEXT_PUBLIC_`.
 
 **How do you control AI cost/quota?**
 Free-tier model, per-user daily limits (coach 5, form check 10, retention
-10) counted in the database, `maxOutputTokens` cap, temperature 0.4,
+10) counted in the database, `max_tokens` cap, temperature 0.4,
 image compression before upload, friendly rate-limit errors.
 
 **What if two members share an email / wrong email?**
