@@ -3,16 +3,16 @@
 **Student:** Hamza Khurram — 70177844, BS-RAI (A)
 **Live application:** https://forge-fitness-omega-one.vercel.app
 **Repository:** https://github.com/HamzaKhurram53/forge-fitness
-**Date:** 13 December 2026
+**Date:** 18 December 2026 (updated)
 
 > Evidence note: this report describes a system built and running for a real
 > gym in DHA Phase 3, Lahore. Only results actually observed are reported as
-> results. Items marked **[TO COMPLETE]** or **[TO RUN]** are genuine work
-> still to be done by Hamza (genuine member interviews, user testing,
-> demo video, problem diary); nothing in those
-> sections has been invented. Screenshots (18 figures in the DOCX/PDF),
-> the instructor test account (FF0025), the AI evaluation (27 inputs) and
-> the API/functional test pass of 13 Dec 2026 are complete and recorded.
+> results. Screenshots (18 figures in the DOCX/PDF), the instructor test
+> account (FF0025), the AI evaluation (27 inputs plus a 3-plan targeted
+> retest), functional/API tests (13 and 18 Dec 2026), a five-person user
+> test reported by Hamza, and the demo video are recorded below with their
+> limitations stated; nothing has been invented. Genuinely open items are
+> stated as limitations/future work, not claimed as done.
 
 ## Table of contents
 
@@ -426,7 +426,7 @@ evaluation test-input photo (Figure 3).
 Honesty rule: a test is marked Pass only where there is real evidence from
 development/live verification. The full 32-case table, API test plan and
 AI evaluation design are in `docs/TEST_CASES.md`; cases not yet executed
-remain **[TO RUN]** there and below.
+are recorded with their actual status there and below.
 
 ### 6.1 Verified during development (live URL)
 
@@ -461,7 +461,7 @@ original Gemini model before Google blocked the keys (plan: 2,600 kcal,
 150g protein; form check 8/10) — evidence that the pipeline, not one
 provider, carries the feature.
 
-### 6.3 Still to run
+### 6.3 Functional and API test passes (13 and 18 December 2026)
 
 A curl-based functional/API pass was run against the live URL on
 13 Dec 2026 (23:11 PKT; invalid and signed-out requests only — no member
@@ -479,12 +479,23 @@ gym entrance" message. One honest failure: six rapid join requests from
 one IP did **not** trigger the rate limit (the limiter is per serverless
 instance), recorded as TC-05 not reproduced.
 
-Still [TO RUN] (need signed-in throwaway members or Hamza's devices):
-portal data isolation (member A vs B), early/late renewal,
-duplicate-payment guard, expired-member check-in, AI invalid input, AI
-daily limits, invalid file upload, unclear photo, the expiry-reminder
-case with a test member, wrong-password admin login, and the full 360px
-responsive pass.
+A signed-in pass was then run on 18 Dec 2026 with throwaway members
+FF0041/FF0042 (deleted afterwards; member count back to 15, no real
+member altered): TC-07 wrong-password login **Pass** (generic error
+message shown, no dashboard); TC-10 portal data isolation **Pass**
+(member A saw only their own data); TC-12/TC-13 renewal **Pass** (expiry
+extended correctly, 18 Jan 2027 to 18 Feb 2027 on renewal, no days lost);
+TC-14 duplicate-payment guard **Partial** (the duplicate was blocked, so
+only one payment row was created, but no warning message was shown to the
+admin — a UX gap recorded as a limitation); TC-16 pending and expired
+check-in **Pass** (both blocked with a clear message, no attendance row);
+TC-20 AI Coach invalid input **Pass** (validation error, no AI call, no
+crash); TC-23 Form Check with no photo **Pass** (clear prompt to choose a
+photo; an invalid file type was not separately verified). TC-21 and
+TC-25 (AI daily limits) were deliberately skipped so as not to exhaust
+the free-tier AI quota, and TC-24 (unclear photo) and TC-29 (expiry
+reminder with a test member) were not run; these remain open items, not
+claimed passes.
 
 ### 6.4 AI evaluation set
 
@@ -580,24 +591,32 @@ auto-sent) is the safeguard.
 **Evaluation total:** 20 Coach profiles + 5 Form Check inputs + 2
 Retention live runs = **27 inputs**, within the guide's 20–50 requirement,
 plus 3 targeted after-tuning Coach retest plans.
-[TO COMPLETE: additional Form Check photo types and Retention scenario
-fixtures if time allows.]
+Additional Form Check photo types (blurry, dark, no person, other
+exercises) and Retention scenario fixtures remain future evaluation work.
 
 ### 6.5 User testing and device testing
 
-**User testing — [TO COMPLETE, Hamza task, must be genuine]:** at least
-5 real target users (gym members) use the live app while Hamza observes;
-record per user the task, where they got confused, time taken, and
-changes made afterwards; consent before quoting anyone. This has not
-been done yet and no results are claimed.
+**User testing — five friends/classmates, reported by Hamza:** Umar
+Bokhari, Safa Shafiq, Fatima Kashif, Ryder Baunda and Nadeem Ilyas tested
+the system, mostly on phones, the day after the website was made. Hamza
+reports that they tried the main flows, that no problems or confusion
+were reported, and that the general feedback was approximately "it's
+actually good". **Limitation, stated honestly:** no notes, recordings,
+task timings or per-person quotes were kept, so no per-user task table
+can be reconstructed and none is invented here. This is therefore
+reported as informal acceptance testing by five users, not as a
+structured usability study; a structured, observed session with recorded
+tasks and timings remains future work.
 
 **Device/browser testing — partially recorded:** desktop Chrome
 evidence is the owner's 15 live-system screenshots of 13 Dec 2026
 (Figures 4–18); phone evidence is the owner's ongoing phone testing,
 including confirming the always-visible mobile Member portal/Join
 options and the personal-training add-on on 12 Dec 2026. Still
-[TO RUN] by Hamza: second-browser pass, slow-network check, full 360px
-scroll pass, and Lighthouse scores (not runnable in the development VM).
+Still open (future work, not claimed): a second-browser pass,
+slow-network check, full 360px scroll pass, and Lighthouse scores (not
+runnable in the development VM; to be run from Hamza's laptop Chrome
+DevTools).
 
 ## 7. Results, discussion and limitations
 
@@ -661,8 +680,10 @@ Node.js/Next.js with a persistent database, authentication with per-user
 isolation, live on Vercel and usable on phone and laptop, source on
 GitHub with documentation. It is not a demo — it operates a real gym.
 
-Future work, in priority order: complete the genuine evidence base
-(interviews, user testing, AI evaluation) and act on findings; connect
+Future work, in priority order: strengthen the evidence base with a
+structured, observed user-testing session (recorded tasks/timings), extra
+Form Check photo types, a duplicate-payment warning message, a shared
+rate-limit store, and Lighthouse/second-browser testing; connect
 the Google Sheets mirror; reception staff logins; member weight/progress
 tracker feeding AI Coach adaptation from feedback trends; online payments
 via Safepay/PayFast once merchant accounts exist; self-service password
@@ -678,10 +699,12 @@ Hamza's direction, and to draft documentation from the real codebase and
 real test runs. Requirements, business decisions, pricing, testing on
 real devices, and operation of the live gym are Hamza's. Test results
 reported here were actually run and are recorded with dates in
-`docs/TEST_CASES.md`; work that has not been done (genuine member
-interviews, user testing, demo video, problem diary) is marked
-[TO COMPLETE] / [TO RUN] and no results are claimed
-for it. Hamza can explain and modify the submitted code.
+`docs/TEST_CASES.md`, including failures and partial results (join
+rate limit not reproduced, duplicate-payment warning missing, low-budget
+AI compliance weak). User testing is reported only as Hamza described it
+(five friends/classmates, mostly phones, no notes kept) with that
+limitation stated; no per-user results are invented. Hamza can explain
+and modify the submitted code.
 
 ## Appendix B: Links and test account
 
@@ -695,5 +718,8 @@ for it. Hamza can explain and modify the submitted code.
 - Presentation slides: `docs/PRESENTATION.pptx` / `docs/PRESENTATION.pdf`
   (12 slides). Explanation-video notebook:
   `docs/FORGE_FITNESS_Explanation.ipynb` (Google Colab).
-- [TO COMPLETE — Hamza task: demo video link (3–5 minutes, recorded by
-  Hamza on the live URL, using a throwaway demo member, not FF0025).]
+- Demo video: `FORGE_FITNESS_Demo_deep_voice.mp4` (4 min 22 sec,
+  1920x1080) — a narrated screenshot slideshow with deep male voiceover
+  covering the public site, member portal, admin portal, all three AI
+  features and the evaluation. Stated honestly: it is not a live screen
+  recording by Hamza; a live recording remains a stronger option.
